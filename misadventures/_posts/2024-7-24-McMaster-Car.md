@@ -9,7 +9,7 @@ About a year ago, I began volunteering at the <a href="https://lalsrm.org/" targ
 
 Rather than make the whole frame out of raw stock which I would have to machine, bend, weld, etc. I went with a more modular approach using "80/20" 1.5" square extruded aluminum. Instead of completely relying on human pedal power, I decided to use a Bafang BBS02 750W mid-drive motor kit meant for e-bikes. This e-bike motor can both provide pedal assist, or completely power the locomotive. Between these two design decisions, I hoped to circumvent the typical complex machining required to build either a pedal car or small electric "speeder" locomotive. This propensity to COTS (commercial-off-the-shelf) parts led me to name this locomotive the McMaster-Car, after <a href="https://www.mcmaster.com/" target="_blank">McMaster-Carr</a>, a well established online marketplace for all sorts of industrial components.
 
-Before we get too far, I was lucky enough to be testing this at LALS when Lisa of <a href="https://www.youtube.com/@LisaKEntertainment" target="_blank">Lisa K Entertainment</a> on youtube was visiting the club. She took the McMaster-Car on a spin around the track and released this great video (in addition to two more focused on LALS and the public train rides we conduct on Sundays)!
+Before we get too far, I was lucky enough to be testing this at LALS when Lisa of <a href="https://www.youtube.com/@LisaKEntertainment" target="_blank">Lisa K Entertainment</a> on YouTube was visiting the club. She took the McMaster-Car on a spin around the track and released this great video (in addition to two more focused on LALS and the public train rides we conduct on Sundays)!
 
 {% include youtubePlayer.html id="91HNBuuE_mU" %}
 
@@ -17,7 +17,7 @@ Let's start at the suspension. This is one of the components where machining was
 
 ![Waterjetting steel suspension components at the Caltech design lab](/images/McMaster-Car/waterjetting_suspension.jpg)
 
-After waterjetting the plates, the only operations needed were to machine the parallel flat surfaces and chamfer the posts which are used to align the springs. The bearing blocks, however, needed to be machined manually... mostly. While I machine most of this by hand, I was able to machine the bearing pockets using a Bridgeport mill outfitted with a ProtoTRAK conversational CNC controller.
+After waterjetting the plates, the only operations needed were to machine the parallel flat surfaces and chamfer the posts which are used to align the springs. The bearing blocks, however, needed to be machined manually... mostly. While I machined most of this by hand, I was able to machine the bearing pockets using a Bridgeport mill outfitted with a ProtoTRAK conversational CNC controller.
 
 ![Machined suspension components with spring posts and bearing blocks](/images/McMaster-Car/suspension_components.jpg)
 
@@ -29,7 +29,7 @@ With the suspension and wheels done, the frame can begin to take shape. Rather t
 
 ![Basic frame constructed from 80/20 extruded aluminum with waterjet plates](/images/McMaster-Car/basic_frame.jpg)
 
-The next challenge was to mount a brake of some kind. Since the axles are sprung and have some play in practically all dimensions, I needed to mount the brake somewhere in the powertrain between the axles and the motor. Conveniently, a friend had suggested using an internally geared hub between the motor and axles, and some of these hubs can conveniently accommodate a brake rotor! I decided to us a Shimano Nexus SG-3D55 3-speed hub. As shown below, the input sprocket from the e-bike motor is on the left, and the ANSI 40 chain output which connects to the front axle is on the right.
+The next challenge was to mount a brake of some kind. Since the axles are sprung and have some play in practically all dimensions, I needed to mount the brake somewhere in the powertrain between the axles and the motor. Conveniently, a friend had suggested using an internally geared hub between the motor and axles, and some of these hubs can conveniently accommodate a brake rotor! I decided to use a Shimano Nexus SG-3D55 3-speed hub. As shown below, the input sprocket from the e-bike motor is on the left, and the ANSI 40 chain output which connects to the front axle is on the right.
 
 ![Shimano Nexus 3-speed hub with brake rotor installed on the frame](/images/McMaster-Car/geared_hub.jpg)
 
@@ -52,7 +52,7 @@ With the motor mount completed, the train is looking mostly complete. Note that 
 
 ![Nearly complete locomotive with motor, frame, and shortened crank arms](/images/McMaster-Car/mostly_complete.jpg)
 
-The Bafang BBS02 motor actually integrates the motor drive electronics into the motor assembly, simplifying wiring considerably. The motor takes 48V directly from the 15Ah 13S3P 21700 Li-ion battery pack, and a second 48V feed was wired to a small DC/DC converter is used to generate 12V accessories. The box on the end of the frame contains 12V fusing, switching, and distribution for things like the headlight, horn (a small motorcycle horn), phone charger, and FRED. A FRED is a Flashing Rear End Device which is often required for operating scale trains at night, so I implemented one directly on the locomotive using a cheap motorcycle brake light and a digital PWM generator module.
+The Bafang BBS02 motor actually integrates the motor drive electronics into the motor assembly, simplifying wiring considerably. The motor takes 48V directly from the 15Ah 13S3P 21700 Li-ion battery pack, and a second 48V feed was wired to a small DC/DC converter which is used to generate 12V for accessories. The box on the end of the frame contains 12V fusing, switching, and distribution for things like the headlight, horn (a small motorcycle horn), phone charger, and FRED. A FRED is a Flashing Rear End Device which is often required for operating scale trains at night, so I implemented one directly on the locomotive using a cheap motorcycle brake light and a digital PWM generator module.
 
 ![Rear enclosure with 12V distribution and flashing FRED tail light](/images/McMaster-Car/FRED.jpg)
 
@@ -135,7 +135,7 @@ DXF files for the waterjet-cut suspension and bracket components:
 - 4 channel 12V relay board from [AliExpress](https://www.aliexpress.us/item/3256805663897937.html?spm=a2g0o.order_list.order_list_main.87.30521802wuDpop&gatewayAdapt=glo2usa)
 - Timer module for flashing the FRED from [AliExpress](https://www.aliexpress.us/item/2251832828515637.html?spm=a2g0o.order_list.order_list_main.82.30521802wuDpop&gatewayAdapt=glo2usa)
 - 48V to 12V 10A DC/DC converter from [AliExpress](https://www.aliexpress.us/item/3256805289139647.html?spm=a2g0o.order_list.order_list_main.150.30521802wuDpop&gatewayAdapt=glo2usa)
-- 12V 6 circuit fuse block with ground from [Amazon](https://www.aliexpress.us/item/3256805289139647.html?spm=a2g0o.order_list.order_list_main.150.30521802wuDpop&gatewayAdapt=glo2usa)
+- 12V 6 circuit fuse block with ground from [Amazon](https://www.amazon.com/dp/B07GBV2MHN)
 - Headlight from [Amazon](https://www.amazon.com/gp/product/B01HTXANFC/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1) (4 pack)
 - Scooter taillight for FRED from [AliExpress](https://www.aliexpress.us/item/3256805675629576.html?spm=a2g0o.order_list.order_list_main.154.30521802wuDpop&gatewayAdapt=glo2usa)
 - Enclosure for electronics from [Amazon](https://www.amazon.com/gp/product/B0BP7D59JK/ref=ppx_yo_dt_b_search_asin_title?ie=UTF8&psc=1), 8.7"x6.7"x4.3" option

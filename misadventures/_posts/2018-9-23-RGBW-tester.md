@@ -13,7 +13,7 @@ The unit is based off of several Meanwell LED drivers, a variety of analog sensi
 
 ![Completed tester with 3D printed fixture for aligning strobe PCBs](/images/RGBW tester/completed jig.jpg)
 
-The pogo sticks stick out of a 3D printed assembly for lining up the strobe PCBAs, which also protects the user from 1000s of lumens of light output.
+The pogo pins stick out of a 3D printed assembly for lining up the strobe PCBAs, which also protects the user from 1000s of lumens of light output.
 
 ![Test jig with RGBW strobe PCBs ready for automated testing](/images/RGBW tester/jig with strobe PCBAs.jpg)
 

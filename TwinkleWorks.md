@@ -15,7 +15,7 @@ TwinkleWorks is a subsidiary of <a href="http://www.aescreative.com/" target="_b
 
 TwinkleWorks has several lines of LED strobe fixtures in various sizes and colors, made for a variety of scenic lighting applications.
 
-Twinkleworks also produces several LED drivers. Currently manufactured drivers include:
+TwinkleWorks also produces several LED drivers. Currently manufactured drivers include:
 
 ![TwinkleWorks ED32 32-channel DMX LED driver](/images/TwinkleWorks/ED32.jpg)
 
@@ -29,7 +29,7 @@ LEDPS - 24 channel random sparkle stand-alone LED driver
 
 ## RGBW Strobe
 
-During my time at TwinkleWorks, we began development of a RGBW strobe fixture. I developed the new PCBA used in each fixture and worked with a local manufacturer to setup procedures for manufacturing (pending successful testing). When I left, this product was currently entering a rigorous testing phase.
+During my time at TwinkleWorks, we began development of a RGBW strobe fixture. I developed the new PCBA used in each fixture and worked with a local manufacturer to set up procedures for manufacturing (pending successful testing). When I left, this product was currently entering a rigorous testing phase.
 
 ![CAD render of the RGBW strobe fixture design](/images/TwinkleWorks/RGBW side view.png)
 

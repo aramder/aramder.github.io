@@ -11,7 +11,7 @@ The two giraffes were essentially mechanically identical, using a large hydrauli
 
 ![Animation computer panel with motor drives and hydraulic valve drivers](/images/San Diego Zoo 2023/computer panel.jpg)
 
-The main computer was based around Gilderfluke a show controller and two 4-axis PID controllers in a similar arrangement to the system I built for LCFTRA's animation system. I designed the panel shown above with 4 channels of DC brushless motor current controlled drive, and 2 channels of current controlled drive for proportional hydraulic valves. AES's skilled technical/electrical department assembled this beautiful panel (the photo doesn't show it 100% complete and tidied up) based on my drawings. For the operator interface with the system, I had AES cut out an aluminum panel for this controller which I assembled.
+The main computer was based around a Gilderfluke show controller and two 4-axis PID controllers in a similar arrangement to the system I built for LCFTRA's animation system. I designed the panel shown above with 4 channels of DC brushless motor current controlled drive, and 2 channels of current controlled drive for proportional hydraulic valves. AES's skilled technical/electrical department assembled this beautiful panel (the photo doesn't show it 100% complete and tidied up) based on my drawings. For the operator interface with the system, I had AES cut out an aluminum panel for this controller which I assembled.
 
 ![Custom operator control panel with engraved labels](/images/San Diego Zoo 2023/controller.jpg)
 
@@ -19,11 +19,11 @@ It was quite nice to work with a company who builds hardware like this regularly
 
 ![Internal wiring of the operator control panel](/images/San Diego Zoo 2023/controller wiring.jpg)
 
-This controller was the main part of the system that I had to wire up, other than the "Gilderfluke Ground Support Equipment" or "G2SE" box which I made in parallel with this project as a tool for myself. The unit combines 8 channels of high resolutions sliders which appear as joystick inputs to the Gilderfluke PCMACS programming software, and it also contains ethernet, RS-232, and RS-485 adapters for interfacing with the animation system. It can be seen on the left side of the table during this late night programming session, and you can read more about it <a href="https://aramd.net/G2SE/">here</a>!
+This controller was the main part of the system that I had to wire up, other than the "Gilderfluke Ground Support Equipment" or "G2SE" box which I made in parallel with this project as a tool for myself. The unit combines 8 channels of high resolution sliders which appear as joystick inputs to the Gilderfluke PCMACS programming software, and it also contains ethernet, RS-232, and RS-485 adapters for interfacing with the animation system. It can be seen on the left side of the table during this late night programming session, and you can read more about it <a href="https://aramd.net/G2SE/">here</a>!
 
 ![Late night programming session with the G2SE and laptop in front of the float](/images/San Diego Zoo 2023/programming session.jpg)
 
-Since the float was being worked on during regular working hours, I had to do most of the animation system setup and programming after hours. Tuning the PIDs for the feedback system was straight forward, however, but setting up the actual animations was time consuming given the numerous collision zones that the giraffes had. In the end, the proximity of the giraffes during certain portions of the animation show really added to the overall animation.
+Since the float was being worked on during regular working hours, I had to do most of the animation system setup and programming after hours. Tuning the PIDs for the feedback system was straightforward, but setting up the actual animations was time consuming given the numerous collision zones that the giraffes had. In the end, the proximity of the giraffes during certain portions of the animation show really added to the overall animation.
 
 {% include youtubePlayer.html id="NDEyiNIk5Go" %}
 

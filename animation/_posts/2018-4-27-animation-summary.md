@@ -9,7 +9,7 @@ As of 2018, the La Cañada Flintridge rose parade float's animation system is ne
 
 ![Block diagram showing the original Rexroth/Gilderfluke closed-loop control architecture](/images/Revamp Summary/original system diagram.png )
 
-The original system is based of off Rexroth hydraulic control systems interfaced with Gilderfluke show controls. The Gilderfluke Sd-50/40 is responsible for providing synchronized position data for the float's animation elements, as well as audio for the float's sound system. The position data is sent to a Rexroth closed loop control module which then actuates hydraulic valves to move various animation mechanisms on the float.
+The original system is based off of Rexroth hydraulic control systems interfaced with Gilderfluke show controls. The Gilderfluke Sd-50/40 is responsible for providing synchronized position data for the float's animation elements, as well as audio for the float's sound system. The position data is sent to a Rexroth closed loop control module which then actuates hydraulic valves to move various animation mechanisms on the float.
 
 ![Block diagram of the redesigned main animation controller with touchscreen interface](/images/Revamp Summary/control box diagram.png)
 

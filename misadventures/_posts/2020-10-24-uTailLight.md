@@ -25,6 +25,6 @@ For tapping into the left, right, and brake lines on the bike, I found the conne
 
 A series of finite state machines (run at 60Hz) are used to manage the inputs (debouncing, short/long press, etc.), coordinate indicating/braking animations, and other animations (hazards, etc.). Animation parameters, such as timing, colors, LED positions, can all be easily updated for adapting the system to any specific LED tape layout.
 
-The hazard animation can be activated/deactivated using the bike's built in hazards (detected by monitoring the left and right indicator lines), or by a long press (or holding) on the user switch on the handlebars. Short presses on the switch cycles the animations such as amber, amber/white and amber/red, blue, etc.
+The hazard animation can be activated/deactivated using the bike's built in hazards (detected by monitoring the left and right indicator lines), or by a long press (or holding) on the user switch on the handlebars. Short presses on the switch cycle the animations such as amber, amber/white and amber/red, blue, etc.
 
 ![Motorcycle at night showing the custom LED running lights](/images/uTailLight/bike at night.jpg)

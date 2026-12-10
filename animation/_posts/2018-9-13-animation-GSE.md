@@ -17,7 +17,7 @@ This unit is essentially a glorified USB to serial converter. The main PCB consi
 
 ![Wiring on the underside of the panel connecting enable switches to the PCBAs](/images/GSE/panel underside.jpg)
 
-Aside from handling data, the GSE also provides various enable signals for the valve bank module electronics. Each channel's hydraulic vavle driver, as well as the Br-EFB (the PID controller for all 4 channels in each bank), has an indiviudal enable. 
+Aside from handling data, the GSE also provides various enable signals for the valve bank module electronics. Each channel's hydraulic valve driver, as well as the Br-EFB (the PID controller for all 4 channels in each bank), has an individual enable. 
 
 ![GSE unit alongside the required remote emergency stop button](/images/GSE/GSE and Estop.jpg)
 

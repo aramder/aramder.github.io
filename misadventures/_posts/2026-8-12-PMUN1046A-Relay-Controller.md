@@ -40,7 +40,7 @@ That pinout is the whole interface, and it's simple enough that you don't strict
 
 ![ORC Rev A (green, right) next to the OEM PMUN1046A control PCB (blue, left), angled view](/images/ORC/side_by_side_angle.jpg)
 
-My replacement keeps the same two-domain shape as Motorola's, with isolated logic on one side, coil drive on the other. The full [schematic is on github](https://github.com/aramder/orc/blob/main/hardware/orc.pdf){:target="_blank"}.
+My replacement keeps the same two-domain shape as Motorola's, with isolated logic on one side, coil drive on the other. The full [schematic is on GitHub](https://github.com/aramder/orc/blob/main/hardware/orc.pdf){:target="_blank"}.
 
 - ESP32-C3 Super Mini - the MCU at the heart of the controller board. It handles the CAN and USB external interfaces, and controls the relays over the isolated I2C barrier.
 - [SN65HVD230](https://www.ti.com/product/SN65HVD230){:target="_blank"} - 3.3 V CAN transceiver. Bus ESD protection is built into the part, and a 120 ohm termination resistor can be connected via a removable jumper.
@@ -57,6 +57,6 @@ The control board uses the original alignment posts and fasteners. The original 
 
 ![ORC Rev A PCB alone in the PMUN1046A enclosure, showing the CAN bus screw terminal, DIP address switches, and USB-C programming port](/images/ORC/ORC_in_PMUN1046A.jpg){: style="width: 60%; display: block; margin: 0 auto;"}
 
-The source for this project, both the firmware and hardware, is available on github at [aramder/orc](https://github.com/aramder/orc){:target="_blank"}.
+The source for this project, both the firmware and hardware, is available on GitHub at [aramder/orc](https://github.com/aramder/orc){:target="_blank"}.
 
 At the time of writing this article, I have a few of these PCBs which I don't have an immediate use for. Feel free to drop me a line if you're interested in one (email at the bottom of the page).

@@ -8,7 +8,7 @@ permalink: /about/
 
 ![Selfie with some giraffe mechanisms](/images/profile_giraffes.jpg)
 
-I'm an Electrical Engineer at the <a href="https://aws.amazon.com/blogs/quantum-computing/announcing-the-opening-of-the-aws-center-for-quantum-computing/" target="_blank">Amazon Web Services Center for Quantum Computing</a> in Pasadena California. I've been working there as a mixed signal designer since December 2024.
+I'm an Electrical Engineer at the <a href="https://aws.amazon.com/blogs/quantum-computing/announcing-the-opening-of-the-aws-center-for-quantum-computing/" target="_blank">Amazon Web Services Center for Quantum Computing</a> in Pasadena, California. I've been working there as a mixed signal designer since December 2024.
 
 Since 2022, I've also been running <a href="https://www.luminavolt.com/" target="_blank">Luminavolt LLC</a>, my electronics consulting business. My work spans animatronics and control systems for live entertainment, as well as custom electronics design for product development applications.
 

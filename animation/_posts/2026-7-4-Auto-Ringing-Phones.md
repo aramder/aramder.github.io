@@ -13,7 +13,7 @@ To accomplish this, I used a telephone line simulator that handles phone power a
 
 The panel is installed in a waterproof enclosure with just the two RJ12s for each unit's phone line and a 120VAC input cord.
 
-![enlcosure](/images/Auto-Ringing_Phones/enlcosure.jpg)
+![enclosure](/images/Auto-Ringing_Phones/enlcosure.jpg)
 
 The backstage connector is for debugging. It uses the same telephone line that the unit picks up to play the recorded audio for the guest on the handset.
 

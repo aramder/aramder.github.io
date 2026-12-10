@@ -11,11 +11,11 @@ The valve bank control modules each contain a PID controller, and drivers for th
 
 These modules mostly contain commercial off-the-shelf parts, such as the Gilderfluke Br-EFB PID controller and Rexroth valve drivers, but some parts of the system were custom built.
 
-Previously, all of our boxes had openings for connectors, buttons, switches, gauges, etc. drilled by hand, but for the new animation system we took a different approach. We drew the layout of the connectors in CAD, and had thin metal plates, as well as accompanying gaskets, made. This saved us countless hours of machining work. Though waterjeting plates for a purpose like this isn’t exactly revolutionary, we were rather relieved to find an elegant and time saving alternative to drilling and machining just over 200 holes and openings by hand.
+Previously, all of our boxes had openings for connectors, buttons, switches, gauges, etc. drilled by hand, but for the new animation system we took a different approach. We drew the layout of the connectors in CAD, and had thin metal plates, as well as accompanying gaskets, made. This saved us countless hours of machining work. Though waterjetting plates for a purpose like this isn’t exactly revolutionary, we were rather relieved to find an elegant and time saving alternative to drilling and machining just over 200 holes and openings by hand.
 
 ![Waterjet-cut connector plate before powder coating](/images/bank module/unpainted panel.jpg)
 
-The plates for the connectors where cut on a waterjet, courtesy of Ben Baral and Paul Stovall of the Harvey Mudd machine shop.
+The plates for the connectors were cut on a waterjet, courtesy of Ben Baral and Paul Stovall of the Harvey Mudd machine shop.
 
 ![Laser cutting gasket material for the connector plates](/images/bank module/gasket cutting.jpg)
 

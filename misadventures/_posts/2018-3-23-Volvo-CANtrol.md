@@ -37,7 +37,7 @@ Prototype controller (right half of breadboard) used for decoding CAN packets an
 
 ![Controller split across two perfboards with Arduino, CAN module, and decoder](/images/Volvo CANtrol/perfboard.jpg)
 
-Controller spread out between two perf-board assemblies. The left board has the Arduino Pro Mini, a MCP2515 CAN module, and a voltage regulator. The right board as a few transistors and a 74LS138 (binary decoder) for controlling the Whelen unit.
+Controller spread out between two perf-board assemblies. The left board has the Arduino Pro Mini, a MCP2515 CAN module, and a voltage regulator. The right board has a few transistors and a 74LS138 (binary decoder) for controlling the Whelen unit.
 
 <img class="shrunk" src="/images/Volvo CANtrol/internal wiring.jpg" alt="Showing the internal wiring within the Whelen unit">
 
@@ -61,14 +61,14 @@ Testing the buttons/CAN/controller/Whelen interface in my car before installing 
 
 The controller installed in a small plastic box.
 
-![The controller tapped to the side of the Whelen unit, ready for install](/images/Volvo CANtrol/install 2.jpg)
+![The controller taped to the side of the Whelen unit, ready for install](/images/Volvo CANtrol/install 2.jpg)
 
-The controller tapped to the side of the Whelen unit, ready for install.
+The controller taped to the side of the Whelen unit, ready for install.
 
-![The whelen unit installed under the driver's seat](/images/Volvo CANtrol/under seat.jpg)
+![The Whelen unit installed under the driver's seat](/images/Volvo CANtrol/under seat.jpg)
 
 The Whelen unit sitting under the driver's seat. You'll notice a factory wire harness which would connect to powered seats. At the bottom of the photo (half obscured by the slide release handle) is the connector I used to tap into the car's CAN bus.
 
-![The whelen unit under the driver's seat with a handheld microphone on the side of the footwell](/images/Volvo CANtrol/under seat 1.jpg)
+![The Whelen unit under the driver's seat with a handheld microphone on the side of the footwell](/images/Volvo CANtrol/under seat 1.jpg)
 
 The installed Whelen and homemade CANtrol (this is what Whelen calls their CAN bus interfacing equipment) units with the PA (Public Address) hand mic hanging from a holder in the driver's footwell. When the seat's in the position I drive in, the mic sits approximately under my knee where it doesn't bother me at all.
