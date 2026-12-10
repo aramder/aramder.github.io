@@ -197,7 +197,7 @@ graph LR
 
 The DMX-RT is a tidy, conventional design. One microcontroller does everything, one RS-485 transceiver handles the DMX line, and two linear regulators cover power. The GD32F103 in place of an STM32F103 looks like a routine cost decision on a pin-compatible Cortex-M3.
 
-The DMX interface is isolated from the logic with optocouplers and an isolated 5 V converter. That is good practice. The I/O board is also designed so it can be assembled as a non-isolated version. Placing R11, R12, R13, R14, and R15 allows the isolated supply and the optical isolators to be depopulated. Naught naughty.
+The DMX interface is isolated from the logic with optocouplers and an isolated 5 V converter. That is good practice. The I/O board is also designed so it can be assembled as a non-isolated version. Placing R11, R12, R13, R14, and R15 allows the isolated supply and the optical isolators to be depopulated. Naughty naughty.
 
 The transceiver is shared between the two XLRs and between transmit and receive. The DMX-RT can listen or drive the line but not both. It can't pass DMX through, and it can't be triggered by a master DMX controller to play back a recording. The DMX-RT4 adds that: its manual describes a DMX Trigger Option that lets a DMX signal trigger four scenes. I've used it on another project and it works well. It's a nice upgrade if you want to give a client (or the client's client, times n) a show that an existing DMX system can trigger.
 
