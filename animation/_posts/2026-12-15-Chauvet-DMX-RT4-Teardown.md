@@ -30,36 +30,35 @@ Where the DMX-RT used two boards, the DMX-RT4 puts everything on one. The silksc
    alt="Chauvet DMX-RT4 main board top view showing the Artery AT32F403ARCT7 microcontroller under a Chauvet V1.0 sticker, VLSI VS1003B audio decoder, MK SD NAND, two 3PEAK 75176E RS-485 transceivers, Omron relay, TD 601 optocouplers, MP1482DS buck converter, and the trigger terminal blocks"
    hotspots='[
      {"x":53.0,"y":63.8,"label":"AT32F403ARCT7","desc":"Artery AT32F403ARCT7: Arm Cortex-M4F microcontroller, up to 240 MHz, 256 KB flash, LQFP64. Covered by a CHAUVET V1.0 sticker.","url":"https://www.arterychip.com/en/product/AT32F403A.jsp"},
-     {"x":66.7,"y":64.3,"label":"8 MHz crystal","desc":"Crystal marked 8.000 JSK, presumably the MCU main oscillator"},
-     {"x":35.9,"y":70.3,"label":"5-pin header","desc":"5-pin header by the MCU, presumably the SWD programming port"},
+     {"x":66.7,"y":64.3,"label":"8 MHz crystal","desc":"8 MHz MCU crystal"},
+     {"x":35.9,"y":70.3,"label":"5-pin header","desc":"SWD programming header"},
      {"x":38.9,"y":44.0,"label":"VS1003B","desc":"VLSI Solution VS1003B: MP3/WMA/WAV/MIDI decoder with a stereo DAC and earphone driver, LQFP48","url":"https://www.vlsi.fi/fileadmin/datasheets/vs1003.pdf"},
      {"x":39.4,"y":56.3,"label":"12.288 MHz crystal","desc":"VS1003B clock. 12.288 MHz is the typical XTALI in the VS1003 datasheet."},
-     {"x":34.3,"y":20.0,"label":"Audio out","desc":"3.5 mm audio out jack (silkscreen Phone)"},
-     {"x":24.2,"y":27.4,"label":"MKDN256GCL-ZA","desc":"MK SD NAND (silkscreen SD). 256 Gbit, which matches the 32 GB of onboard memory Chauvet lists."},
+     {"x":34.3,"y":20.0,"label":"Audio out","desc":"3.5 mm audio out jack"},
+     {"x":24.2,"y":27.4,"label":"MKDN256GCL-ZA","desc":"MK MKDN256GCL-ZA SD NAND: 256 Gbit, LGA16, 9.0 x 12.5 mm","url":"https://www.mkfounder.com/products-sd-nand.html"},
      {"x":18.7,"y":17.1,"label":"USB-C","desc":"USB-C port for mass storage file transfer and firmware updates"},
-     {"x":16.7,"y":33.7,"label":"ESD array","desc":"Six-lead part marked UL26 under an ESD silkscreen label, presumably USB ESD protection"},
-     {"x":10.6,"y":37.7,"label":"onsemi diode","desc":"onsemi diode marked B2L1 near the USB-C port"},
+     {"x":16.7,"y":33.7,"label":"USBLC6-2SC6","desc":"ST USBLC6-2SC6 USB ESD protection","url":"https://www.st.com/resource/en/datasheet/usblc6-2.pdf"},
      {"x":16.7,"y":85.7,"label":"DC jack","desc":"12 VDC input"},
-     {"x":18.7,"y":76.0,"label":"Input diodes","desc":"SS210 Schottky diode and a second diode marked LE beside the DC jack, presumably reverse polarity and transient protection"},
-     {"x":11.3,"y":58.3,"label":"MP1482DS","desc":"MPS MP1482DS synchronous step-down converter with a 10 uH inductor (marked 100), generating the 5 V rail","url":"https://www.monolithicpower.com/en/mp1482.html"},
-     {"x":12.1,"y":46.9,"label":"1117C-2.5","desc":"1117C 2.5 V linear regulator (silkscreen 2V5), presumably for the VS1003B core supply"},
-     {"x":76.8,"y":68.0,"label":"1117C-3.3","desc":"1117C 3.3 V linear regulator (silkscreen 3V3) for the MCU and logic"},
+     {"x":18.7,"y":76.0,"label":"Input diodes","desc":"SS210 Schottky and a second diode for input protection"},
+     {"x":11.3,"y":58.3,"label":"MP1482DS","desc":"MPS MP1482DS synchronous buck converter for the 5 V rail","url":"https://www.monolithicpower.com/en/mp1482.html"},
+     {"x":12.1,"y":46.9,"label":"1117C-2.5","desc":"1117C 2.5 V linear regulator for the VS1003B core"},
+     {"x":76.8,"y":68.0,"label":"1117C-3.3","desc":"1117C 3.3 V linear regulator for the MCU and logic"},
      {"x":53.5,"y":16.6,"label":"DMX OUT","desc":"DMX OUT, female XLR"},
      {"x":77.8,"y":16.6,"label":"DMX IN","desc":"DMX IN, male XLR"},
      {"x":70.5,"y":44.9,"label":"75176E","desc":"3PEAK TP75176E RS-485 transceiver (U5)","url":"https://datasheet4u.com/download/1318218/TP75176E.html"},
      {"x":77.1,"y":44.9,"label":"75176E","desc":"3PEAK TP75176E RS-485 transceiver (U11)","url":"https://datasheet4u.com/download/1318218/TP75176E.html"},
-     {"x":73.4,"y":37.7,"label":"T1, T2","desc":"Two six-lead parts marked 62 above the transceivers. Not identified."},
-     {"x":84.8,"y":41.7,"label":"G6K-2F-Y","desc":"Omron G6K-2F-Y 5 VDC relay: DPDT, single-side stable, surface mount. D7 beside it is presumably the coil flyback diode.","url":"https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf"},
+     {"x":73.4,"y":37.7,"label":"NUP2202W1","desc":"onsemi NUP2202W1 low capacitance surge protection arrays (T1, T2) on the DMX lines","url":"https://www.onsemi.com/pdf/datasheet/nup2202w1-d.pdf"},
+     {"x":84.8,"y":41.7,"label":"G6K-2F-Y","desc":"Omron G6K-2F-Y 5 VDC DPDT relay, with D7 as its flyback diode","url":"https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf"},
      {"x":71.5,"y":56.3,"label":"TD 601","desc":"TD 601 4A29 optocoupler on the DMX path (U3)"},
      {"x":76.8,"y":56.3,"label":"TD 601","desc":"TD 601 4A29 optocoupler on the DMX path (U4)"},
      {"x":80.8,"y":56.3,"label":"TD 601","desc":"TD 601 4A29 optocoupler on the DMX path (U8)"},
-     {"x":86.9,"y":57.7,"label":"Unmarked block","desc":"Unmarked part beside the DMX optocouplers, presumably the isolated supply for the DMX side"},
+     {"x":86.9,"y":57.7,"label":"Isolated DC/DC","desc":"Isolated DC/DC converter powering the DMX side, presumably the same Mornsun B0505S-1WR3L (5 V to 5 V, 1 W) used in the DMX-RT","url":"https://www.mornsun-power.com/public/uploads/pdf/B0505S-1WR3L.pdf"},
      {"x":70.7,"y":76.6,"label":"DIS connector","desc":"7-pin front panel connector for the OLED, buttons, and LEDs"},
      {"x":31.3,"y":81.1,"label":"TD 601 (trigger 1)","desc":"TD 601 4A29 optocoupler for trigger 1 (U2)"},
      {"x":47.5,"y":81.1,"label":"TD 601 (trigger 2)","desc":"TD 601 4A29 optocoupler for trigger 2 (U6)"},
      {"x":64.1,"y":81.1,"label":"TD 601 (trigger 3)","desc":"TD 601 4A29 optocoupler for trigger 3 (U12)"},
      {"x":79.3,"y":81.1,"label":"TD 601 (trigger 4)","desc":"TD 601 4A29 optocoupler for trigger 4 (U13)"},
-     {"x":55.6,"y":92.0,"label":"Trigger terminals","desc":"Four 3-pin pluggable terminal blocks. Per the manual, each has a 12 VDC, 100 mA output and two signal pins."}
+     {"x":55.6,"y":92.0,"label":"Trigger terminals","desc":"Four 3-pin trigger terminals: 12 VDC (100 mA) out plus two signal pins"}
    ]'
 %}
 
@@ -83,15 +82,15 @@ The micro SD slot is gone. In its place is a soldered-down **MK MKDN256GCL-ZA** 
 
 ## DMX Interface
 
-The DMX-RT shared one 75176E between both XLRs. The DMX-RT4 has two, so it can listen to DMX IN while driving DMX OUT. That's what makes the DMX Trigger Option possible. An **Omron G6K-2F-Y** DPDT relay (<a href="https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf" target="_blank" rel="noopener">datasheet</a>) sits beside them. There's no termination resistor near it, and its NO, NC, and COM contacts all have traces, so it most likely switches DMX OUT between the output transceiver and a direct pass-through from DMX IN. That could be as simple as passing DMX through when the unit is unpowered, or while you program a sequence on the console before recording it, with the same input stream then used to trigger the RT4. I no longer have the unit to confirm this, so treat it as an educated guess.
+The DMX-RT shared one 75176E between both XLRs. The DMX-RT4 has two, so it can listen to DMX IN while driving DMX OUT. That's what makes the DMX Trigger Option possible. An **Omron G6K-2F-Y** DPDT relay (<a href="https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf" target="_blank" rel="noopener">datasheet</a>), with D7 as its flyback diode, most likely switches DMX OUT between the output transceiver and a pass-through from DMX IN, for example when unpowered or while programming a sequence before recording it. All of its contacts are routed and there's no termination resistor nearby, but I no longer have the unit to confirm.
 
 ## Isolation
 
-Three TD 601 optocouplers separate the DMX transceivers from the MCU, as on the DMX-RT. An unmarked block beside them is presumably the isolated supply for the DMX side.
+Three TD 601 optocouplers separate the DMX transceivers from the MCU, as on the DMX-RT. An isolated DC/DC converter beside them powers the DMX side. It has no visible marking, but since the transceivers and other parts carry over, it's presumably the same <a href="https://www.mornsun-power.com/public/uploads/pdf/B0505S-1WR3L.pdf" target="_blank" rel="noopener">Mornsun B0505S-1WR3L</a> used in the [DMX-RT](/Chauvet-DMX-RT-Teardown/#power-supply).
 
 ## Triggers
 
-Each trigger input gets its own TD 601 optocoupler. Per the manual, each 3-pin terminal carries a 12 VDC, 100 mA output for powering the trigger and two signal pins.
+Each trigger input gets its own TD 601 optocoupler, and each 3-pin terminal supplies 12 VDC (100 mA) to power the trigger.
 
 ## Power Supply
 
@@ -99,7 +98,7 @@ An **MPS MP1482DS** buck converter now makes the 5 V rail, replacing the DMX-RT'
 
 ## System Architecture
 
-The block diagram below shows how the major components *probably* interconnect, inferred from datasheet-typical usage and component placement, not verified traces. The AT32F403ARCT7 sits at the center. The isolation barrier runs through the three DMX optocouplers and the unmarked supply block, and each trigger has its own optocoupler.
+The block diagram below shows how the major components *probably* interconnect, inferred from datasheet-typical usage and component placement, not verified traces. The AT32F403ARCT7 sits at the center. The isolation barrier runs through the three DMX optocouplers and the isolated DC/DC converter, and each trigger has its own optocoupler.
 
 ```mermaid
 graph LR
@@ -114,7 +113,7 @@ graph LR
         DC(["DC In<br/>Barrel Jack"]):::conn --> SCH["Input Protection<br/>SS210 + diode"]:::power --> BUCK["5 V Buck<br/>MP1482DS"]:::power
         BUCK --> LDO33["3.3 V Linear Reg<br/>1117C-3.3"]:::power
         BUCK --> LDO25["2.5 V Linear Reg<br/>1117C-2.5"]:::power
-        BUCK --> ISO["Isolated Supply<br/>unmarked"]:::power
+        BUCK --> ISO["Isolated DC/DC<br/>B0505S-1WR3L?"]:::power
     end
 
     subgraph LOGIC["Logic"]
