@@ -106,40 +106,6 @@ The TD 601 looks like a logic-gate optocoupler in the HCPL-M601 family. Those ar
 
 ![TD 601 1A19 optocouplers](/images/Chauvet_DMX-RT_Teardown/optocouplers_u1_u4.jpg){: style="width: 75%; display: block; margin: 0 auto;"}
 
-## File Format
-
-Chauvet doesn't publish the DMX-RT's show file format. I worked it out from five recordings made on the unit. That lets me build shows in my own tooling and copy them to the card instead of recording them live. Everything below is reverse engineered, not official.
-
-Show files live on the card as `RECORDER/REC000.COD`, `REC001.COD`, and so on. Each file is a 512-byte preamble, then a series of fixed-size records with one record per DMX frame, then a short run of zero padding.
-
-```
-Preamble         512 bytes
-Record 0         19-byte header + one byte per DMX channel
-Record 1         ...
-...
-Record N-1
-Trailing pad     16 to 452 bytes of zeros in the captures
-```
-
-The preamble is almost entirely zeros. Its one meaningful field is the highest value of the seconds counter (see below), stored twice as a 32-bit little-endian integer. In practice that is the show length in seconds minus one.
-
-Each record starts with a 19-byte header:
-
-| Field           | Size    | Meaning                                              |
-| --------------- | ------- | ---------------------------------------------------- |
-| Tag             | 8 bytes | The ASCII string "framedmx"                          |
-| Version         | 1 byte  | Always 1 in the captures                             |
-| Channel count   | 2 bytes | Big-endian, the same in every record of a file       |
-| Frame interval  | 2 bytes | Time between frames in 10 µs units (3333 is 30 fps) |
-| Seconds counter | 1 byte  | Elapsed seconds since the show started               |
-| Reserved        | 5 bytes | Zeros, in two groups                                 |
-
-The header is followed by one byte for each DMX channel. The preamble is little-endian while the channel count and frame interval are big-endian, which is an odd mix.
-
-Nothing in the file separates these parts. The preamble is simply the first 512 bytes, and the first record starts right after it. Records run back to back, and each one is 19 bytes plus its channel count, so record n starts at 512 + n × (19 + channel count). The channel count is stored in the record headers rather than the preamble, which means the first record's header has to be read before the rest can be found. There is no record count or length field anywhere. The "framedmx" tag marks the start of each record, and the records end at the first place where the tag is missing. Everything after that is padding.
-
-The frame interval is what sets playback speed. Leave it at zero and the DMX-RT plays the frames as fast as it can render them, which looks like a very fast show. A 512-channel record is 531 bytes, so a 30 second show at 30 fps comes to about 478 KB.
-
 ## System Architecture
 
 The block diagram below shows how the major components *probably* interconnect, inferred from datasheet-typical usage and component placement, not verified traces. The GD32F103RCT6 sits at the center. The isolation barrier runs through the three DMX optocouplers and the Mornsun converter. The DMX line side is galvanically separate from the MCU and the DC input ground.
@@ -192,6 +158,40 @@ graph LR
   <span style="background:#ede7f6;color:#333;border:2px solid #4527a0;padding:2px 8px;border-radius:3px;">Display / Switch</span>
   <span style="background:#fff3e0;color:#333;border:2px solid #e65100;padding:2px 8px;border-radius:3px;">Storage</span>
 </div>
+
+## File Format
+
+Chauvet doesn't publish the DMX-RT's show file format. I worked it out from five recordings made on the unit. That lets me build shows in my own tooling and copy them to the card instead of recording them live. Everything below is reverse engineered, not official.
+
+Show files live on the card as `RECORDER/REC000.COD`, `REC001.COD`, and so on. Each file is a 512-byte preamble, then a series of fixed-size records with one record per DMX frame, then a short run of zero padding.
+
+```
+Preamble         512 bytes
+Record 0         19-byte header + one byte per DMX channel
+Record 1         ...
+...
+Record N-1
+Trailing pad     16 to 452 bytes of zeros in the captures
+```
+
+The preamble is almost entirely zeros. Its one meaningful field is the highest value of the seconds counter (see below), stored twice as a 32-bit little-endian integer. In practice that is the show length in seconds minus one.
+
+Each record starts with a 19-byte header:
+
+| Field           | Size    | Meaning                                              |
+| --------------- | ------- | ---------------------------------------------------- |
+| Tag             | 8 bytes | The ASCII string "framedmx"                          |
+| Version         | 1 byte  | Always 1 in the captures                             |
+| Channel count   | 2 bytes | Big-endian, the same in every record of a file       |
+| Frame interval  | 2 bytes | Time between frames in 10 µs units (3333 is 30 fps) |
+| Seconds counter | 1 byte  | Elapsed seconds since the show started               |
+| Reserved        | 5 bytes | Zeros, in two groups                                 |
+
+The header is followed by one byte for each DMX channel. The preamble is little-endian while the channel count and frame interval are big-endian, which is an odd mix.
+
+Nothing in the file separates these parts. The preamble is simply the first 512 bytes, and the first record starts right after it. Records run back to back, and each one is 19 bytes plus its channel count, so record n starts at 512 + n × (19 + channel count). The channel count is stored in the record headers rather than the preamble, which means the first record's header has to be read before the rest can be found. There is no record count or length field anywhere. The "framedmx" tag marks the start of each record, and the records end at the first place where the tag is missing. Everything after that is padding.
+
+The frame interval is what sets playback speed. Leave it at zero and the DMX-RT plays the frames as fast as it can render them, which looks like a very fast show. A 512-channel record is 531 bytes, so a 30 second show at 30 fps comes to about 478 KB.
 
 ## Design Notes
 
