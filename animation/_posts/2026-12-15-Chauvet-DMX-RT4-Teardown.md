@@ -67,8 +67,6 @@ Where the DMX-RT used two boards, the DMX-RT4 puts everything on one. The silksc
 
 The DMX-RT4 replaces the DMX-RT's GD32F103 with an **Artery AT32F403ARCT7**, again hidden under a Chauvet "V1.0" sticker. It's a big step up: a 240 MHz Cortex-M4F against the DMX-RT's 108 MHz Cortex-M3, per Artery's <a href="https://www.arterychip.com/en/product/AT32F403A.jsp" target="_blank" rel="noopener">product page</a>. That's a lot for DMX recording alone, but the headroom makes sense once the MCU also streams audio, runs the OLED menu, handles four triggers, and acts as a USB mass storage device.
 
-![AT32F403ARCT7 under the Chauvet V1.0 sticker](/images/Chauvet_DMX-RT4_Teardown/mcu_with_sticker.jpg){: style="width: 75%; display: block; margin: 0 auto;"}
-
 ![Artery AT32F403ARCT7 marking, with the sticker removed](/images/Chauvet_DMX-RT4_Teardown/mcu_closeup.jpg){: style="width: 75%; display: block; margin: 0 auto;"}
 
 ## Audio
