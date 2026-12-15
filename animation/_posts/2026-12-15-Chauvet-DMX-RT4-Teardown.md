@@ -21,7 +21,7 @@ One end carries the DC jack and four 3-pin pluggable terminal blocks for the tri
 
 ## Board Overview
 
-Where the DMX-RT used two boards, the DMX-RT4 puts everything on one. The silkscreen reads "DMX&MP3-Play-V11 2022.08.13". The front panel (OLED, buttons, and status LEDs) connects through a 7-pin header labeled DIS. I didn't trace that interface.
+Like the DMX-RT, the DMX-RT4 uses two boards, but the split is different. The DMX-RT had its MCU on the same board as the display and buttons. Here the MCU moves to the main board (silkscreen "DMX&MP3-Play-V11 2022.08.13") with nearly everything else, and a separate display board carries the OLED, buttons, and status LEDs. The two connect through a 7-pin header labeled DIS. I didn't trace that interface.
 
 ![DMX-RT4 main board installed in the lower half of the enclosure](/images/Chauvet_DMX-RT4_Teardown/board_in_chassis.jpg)
 
@@ -53,7 +53,7 @@ Where the DMX-RT used two boards, the DMX-RT4 puts everything on one. The silksc
      {"x":76.8,"y":56.3,"label":"TD 601","desc":"TD 601 4A29 optocoupler on the DMX path (U4)"},
      {"x":80.8,"y":56.3,"label":"TD 601","desc":"TD 601 4A29 optocoupler on the DMX path (U8)"},
      {"x":86.9,"y":57.7,"label":"Isolated DC/DC","desc":"Isolated DC/DC converter powering the DMX side, presumably the same Mornsun B0505S-1WR3L (5 V to 5 V, 1 W) used in the DMX-RT","url":"https://www.mornsun-power.com/public/uploads/pdf/B0505S-1WR3L.pdf"},
-     {"x":70.7,"y":76.6,"label":"DIS connector","desc":"7-pin front panel connector for the OLED, buttons, and LEDs"},
+     {"x":70.7,"y":76.6,"label":"DIS connector","desc":"7-pin connector to the display board (OLED, buttons, and LEDs)"},
      {"x":31.3,"y":81.1,"label":"TD 601 (trigger 1)","desc":"TD 601 4A29 optocoupler for trigger 1 (U2)"},
      {"x":47.5,"y":81.1,"label":"TD 601 (trigger 2)","desc":"TD 601 4A29 optocoupler for trigger 2 (U6)"},
      {"x":64.1,"y":81.1,"label":"TD 601 (trigger 3)","desc":"TD 601 4A29 optocoupler for trigger 3 (U12)"},
@@ -165,19 +165,96 @@ graph LR
 
 ## File Format
 
-Chauvet doesn't publish the DMX-RT4's file formats either. The show data is mostly similar to the [DMX-RT's format](/Chauvet-DMX-RT-Teardown/#file-format). The trigger configuration is a bit more complex.
+Chauvet doesn't publish the DMX-RT4's file formats either. I worked them out from a recording made on the unit and a set of saved configurations, changing settings on the front panel and comparing the files. I've since built shows and trigger configurations in my own tooling, and the unit loaded and played them. Everything below is reverse engineered, not official.
 
-<!-- TODO: show file layout and differences from the DMX-RT .COD format -->
+Over USB-C, the storage shows up as a drive with four folders:
 
-<!-- TODO: trigger configuration scheme -->
+```
+AUDIO/       MP3 and WAV files
+CONFIG/      saved trigger configurations, <name>.COF
+FIRMWARE/    empty on my unit
+RECORDER/    shows, SH-001.COD, SH-002.COD, ...
+```
+
+### Show Files
+
+The show files are close to the [DMX-RT's format](/Chauvet-DMX-RT-Teardown/#file-format): a 512-byte preamble, then back-to-back records, each with a 19-byte header and one byte per DMX channel. The main change is how time is stored.
+
+| Field         | DMX-RT                                     | DMX-RT4                                        |
+| ------------- | ------------------------------------------ | ---------------------------------------------- |
+| File name     | REC000.COD                                 | SH-001.COD                                     |
+| Preamble time | Seconds counter, little-endian, stored twice | Total time in ms, big-endian, stored twice   |
+| Version       | 1                                          | 0                                              |
+| Elapsed time  | 1 byte, in seconds                         | 4 bytes, in ms, big-endian                     |
+
+The full DMX-RT4 record header is:
+
+| Offset | Size    | Field          | Meaning                                                         |
+| ------ | ------- | -------------- | --------------------------------------------------------------- |
+| 0      | 8 bytes | Tag            | The ASCII string "framedmx"                                     |
+| 8      | 1 byte  | Version        | 0                                                               |
+| 9      | 2 bytes | Channel count  | Big-endian                                                      |
+| 11     | 2 bytes | Reserved       | Zeros                                                           |
+| 13     | 2 bytes | Frame interval | Big-endian, 10 µs units, but only written in whole milliseconds |
+| 15     | 4 bytes | Elapsed time   | Big-endian, running total of the frame intervals in ms          |
+
+The whole-millisecond rounding is easy to see in a recording of a 35 Hz source. The true interval is 28.57 ms, so the unit switches between 28 and 29 ms, and the elapsed time reads 29, 57, 86, and so on. The preamble holds the last record's elapsed time, followed by the bytes `02 00 00 00`. I haven't decoded those.
+
+A single byte of seconds runs out after about four minutes. Four bytes of milliseconds last for more than 49 days, which suits a unit that can hold much longer shows.
+
+### Trigger Configuration
+
+Saving a configuration from the menu writes a `.COF` file, which is always 5,992 bytes. The configuration's name is only the file name and isn't stored inside. Copying a file into `CONFIG/` doesn't apply it: it has to be restored from the Load Configuration menu.
+
+```
+Header             40 bytes     "[Config]" signature and device settings
+Trigger records    4 x 74 bytes
+Show lists         4 x 64 slots, 22 bytes each
+Trailer            24 bytes     lock and PIN
+```
+
+The header holds the device label, backlight timeout, display inversion, and the DMX trigger's enable flag and address. The address is stored minus one, so address 300 is saved as 299. Unlike the show files, multi-byte values here are little-endian.
+
+Each trigger gets one 74-byte record:
+
+| Offset | Size     | Field              | Values                                                         |
+| ------ | -------- | ------------------ | -------------------------------------------------------------- |
+| 0      | 22 bytes | Name               | ASCII, up to 11 characters                                     |
+| 22     | 1 byte   | Index              | 0 to 3                                                         |
+| 23     | 1 byte   | Mode               | 0 = NO_TR, 1 = NC_TR, 2 = TOGGLE_TR, 3 = AUTO_TR               |
+| 24     | 1 byte   | Delay              | 0 to 120 seconds                                               |
+| 25     | 1 byte   | Status             | 0 = disabled, 1 = enabled                                      |
+| 26     | 22 bytes | Audio file         | File name with extension                                       |
+| 48     | 22 bytes | Display name       | Audio file name without the extension                            |
+| 70     | 1 byte   | DMX playback       | 1 = loop, 2 = once                                             |
+| 71     | 1 byte   | Audio playback     | 1 = loop, 2 = once                                             |
+| 72     | 1 byte   | Interrupt          | 0 = off, 1 = on, 2 = priority, 3 = self, 4 = self and priority |
+| 73     | 1 byte   | Restart            | 0 = disabled, 1 = enabled                                      |
+
+The show lists follow the four records. Each trigger has 64 slots, each holding a show name without its extension, such as `SH-001`. Unused slots, and unused audio fields, hold the literal text "No File". There's no count field, so a list ends at its first unused slot.
+
+The trailer stores the lock setting as a single byte and the PIN, unencrypted, as a 16-bit number. The rest of the trailer and two bytes in the header never changed in any file I saved. There doesn't appear to be a checksum.
+
+### DMX Trigger Levels
+
+The file stores one address for the DMX trigger, not four. The level on that one channel picks which trigger fires. I measured these bands on the unit:
+
+| DMX level        | Fires     |
+| ---------------- | --------- |
+| 0 to 10          | Nothing   |
+| 11 to 50         | Trigger 1 |
+| 51 to 100        | Trigger 2 |
+| 101 to 150       | Trigger 3 |
+| 151 to about 200 | Trigger 4 |
+| Above about 200  | Nothing   |
+
+A trigger fires as soon as the level enters its band, from either direction, so a fade sets off every trigger it passes through. Snapping to the middle of a band (30, 75, 125, or 175) avoids that.
 
 ## Design Notes
 
 The DMX-RT4 is a clear generational step from the DMX-RT, and most of the changes map directly to new features. The second transceiver enables DMX triggering. The VS1003B and its 2.5 V rail add audio. The AT32F403A's USB interface and the soldered SD NAND replace the card slot with USB mass storage. Four optocoupled inputs replace the single trigger.
 
-The two-board stack has become a single board, the 7805 has become a buck converter, and the GD32F103 has become a faster AT32F403A. Each looks like a sensible cost and capability decision.
-
-Isolation on the DMX side carries over from the DMX-RT, and the optocoupled triggers are a nice touch for an input that may sit at the end of a long cable run in an installation.
+The MCU has moved from the display board to the main board, the 7805 has become a buck converter, and the GD32F103 has become a faster AT32F403A. Each looks like a sensible cost and capability decision.
 
 ## Resources
 
@@ -190,6 +267,6 @@ Isolation on the DMX side carries over from the DMX-RT, and the optocoupled trig
 
 ## Disclaimer
 
-This analysis is based entirely on visual inspection, component identification, and datasheet research. The block diagrams and interconnections are inferred from datasheet-typical usage patterns and the physical placement of components on the PCB, not from verified traces. Some assumptions are almost certainly wrong.
+The hardware analysis is based entirely on visual inspection, component identification, and datasheet research. The block diagrams and interconnections are inferred from datasheet-typical usage patterns and the physical placement of components on the PCB, not from verified traces. Some assumptions are almost certainly wrong.
 
 This is a hobbyist exercise in engineering curiosity, not a competitive analysis or a criticism of Chauvet's engineering.
