@@ -83,7 +83,7 @@ The board is essentially single-sided. The bottom has only three flat ribbon con
 
 ## Bottom Assembly
 
-The bottom assembly carries the RF power amplifier boards and a few additional modules. Two separate PA chains are visible: an HF path (RD06HHF1, 30 MHz / 6 W) fed from the HF_TX U.FL on the main PCB, and a VHF/UHF path (two RD15HVF1, 15 W each) fed from UV_TX. Each chain has an HMC482ST89 gain block ahead of the final transistors. Several additional RF power transistors appear in the VHF/UHF section marked "BK 235" and "UFF 3E" (part numbers not fully resolved). The GNSS module and IMU (here as a compass) are not typical for a portable transceiver; the intended use seems to be APRS related, however, the functionality is really lacking in practice.
+The bottom assembly carries the RF power amplifier boards and a few additional modules. Two separate PA chains are visible: an HF path fed from the HF_TX U.FL on the main PCB, and a VHF/UHF path fed from UV_TX. Each chain has an HMC482ST89 gain block at its input. On HF, an RD06HHF1 (30 MHz / 6 W) drives a pair of RD15HVF1 (15 W each) arranged as a push-pull output stage around the large output transformer. The RD15HVF1 is specified for VHF/UHF, so using it as the HF final is an unusual choice. Several additional RF power transistors appear in the VHF/UHF section marked "KB 235" and "UFF 3E" (part numbers not fully resolved). The GNSS module and IMU (here as a compass) are not typical for a portable transceiver; the intended use seems to be APRS related, however, the functionality is really lacking in practice.
 
 The HF amplifier circuitry is integrated directly onto the main bottom PCB, which takes up most of the assembly footprint. The VHF/UHF amplifier is a separate daughterboard mounted on top — it doesn't appear to be a generic off-the-shelf module; the construction is consistent with Guohetec's own hardware, though I didn't dig further into its provenance.
 
@@ -96,13 +96,13 @@ The HF amplifier circuitry is integrated directly onto the main bottom PCB, whic
      {"x":20.3,"y":43.4,"label":"Speaker","desc":""},
      {"x":36.7,"y":70.7,"label":"VHF/UHF Amp Input","desc":"From main PCB UV_TX U.FL"},
      {"x":32.8,"y":36.1,"label":"HF Amp Input","desc":"From main PCB HF_TX U.FL"},
-     {"x":41.8,"y":28.3,"label":"RD06HHF1","desc":"30 MHz 6 W RF power transistor, HF PA final stage","url":"https://www.radio-kits.co.uk/radio-related/Linear_PA/RD06HHF1_REV040402.pdf"},
-     {"x":51.6,"y":41.5,"label":"RD15HVF1","desc":"VHF/UHF 15 W RF power transistor"},
-     {"x":51.5,"y":30.5,"label":"RD15HVF1","desc":"VHF/UHF 15 W RF power transistor"},
+     {"x":41.8,"y":28.3,"label":"RD06HHF1","desc":"30 MHz 6 W RF power transistor, HF PA driver stage","url":"https://www.radio-kits.co.uk/radio-related/Linear_PA/RD06HHF1_REV040402.pdf"},
+     {"x":51.6,"y":41.5,"label":"RD15HVF1","desc":"15 W RF power transistor (specified for VHF/UHF), one of the HF PA output pair"},
+     {"x":51.5,"y":30.5,"label":"RD15HVF1","desc":"15 W RF power transistor (specified for VHF/UHF), one of the HF PA output pair"},
      {"x":33.8,"y":30.7,"label":"HMC482ST89","desc":"SiGe HBT gain block MMIC amplifier, DC–5 GHz, HF driver stage"},
      {"x":39,"y":67.1,"label":"HMC482ST89","desc":"SiGe HBT gain block MMIC amplifier, DC–5 GHz, VHF/UHF driver stage"},
-     {"x":45.3,"y":64,"label":"\"BK 235\"","desc":"RF power transistor, part number not fully resolved"},
-     {"x":45.2,"y":71.8,"label":"\"BK 235\"","desc":"RF power transistor, part number not fully resolved"},
+     {"x":45.3,"y":64,"label":"\"KB 235\"","desc":"RF power transistor, part number not fully resolved"},
+     {"x":45.2,"y":71.8,"label":"\"KB 235\"","desc":"RF power transistor, part number not fully resolved"},
      {"x":50.5,"y":65.2,"label":"\"UFF 3E\"","desc":"RF power transistor, part number not fully resolved"},
      {"x":50.4,"y":72.9,"label":"\"UFF 3E\"","desc":"RF power transistor, part number not fully resolved"},
      {"x":55.7,"y":48.4,"label":"Power Combiner/Splitter","desc":"Combines UV_ANT and HF_ANT, then splits to SDR_RX and DMR_RX"},
