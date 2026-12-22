@@ -76,7 +76,7 @@ The underside of the main board has no components, only a dense via field under 
 
 ### Front Panel Board
 
-The front panel board appears to be a flex circuit bonded to a rigid stiffener, with a tail that runs straight to the main board's connector. The stiffener side faces the front label and carries the eight LEDs in a black light pipe, the DIP switch, the reset button, and the USB-B port, along with the handwritten "M4" that comes up again in the DIP switch section.
+The front panel board is a flex circuit bonded to a rigid stiffener, with a tail that runs straight to the main board's connector. The stiffener side faces the front label and carries the eight LEDs in a black light pipe, the DIP switch, the reset button, and the USB-B port, along with the handwritten "M4" that comes up again in the DIP switch section.
 
 ![Front panel board with the USB-B port, reset button, DIP switch, and LED light pipe](/images/ETC_Mosaic_MSC4_Teardown/front_panel_board.jpg)
 
