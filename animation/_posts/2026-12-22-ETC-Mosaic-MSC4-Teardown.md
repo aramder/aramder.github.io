@@ -23,7 +23,9 @@ The eight status LEDs (Active, Ethernet, USB, MIDI, Serial, Inputs, DMX, and Out
 
 ## Board Overview
 
-There are two boards. The main board's silkscreen reads "PHAROS CONTROLS LPC-EVO REV3". A front panel board ("LPC Top Board - Rev 2/1") carries the USB-B port, the reset button, the status LEDs and light pipe, and the DIP switch. It connects to the main board through a flex cable.
+There are two boards. The main board's silkscreen reads "PHAROS CONTROLS LPC-EVO REV3". A front panel board ("LPC Top Board - Rev 2/1") carries the USB-B port, the reset button, the status LEDs and light pipe, and the DIP switch. Its flex tail plugs into the main board.
+
+### Main Board
 
 {% include annotated_image.html
    image="/images/ETC_Mosaic_MSC4_Teardown/main_board_top.jpg"
@@ -68,9 +70,19 @@ There are two boards. The main board's silkscreen reads "PHAROS CONTROLS LPC-EVO
    ]'
 %}
 
+The underside of the main board has no components, only a dense via field under the i.MX353, exposed gold strips along the edges where the board slides into the enclosure, and an "08/21" sticker that's probably a build date. The words "BOTTOM MASK" are in exposed copper near the input terminals, presumably a layer label that was meant to stay in the CAD files.
+
 ![Underside of the main board, with the PHAROS CONTROLS LPC-EVO REV3 silkscreen](/images/ETC_Mosaic_MSC4_Teardown/main_board_bottom.jpg)
 
+### Front Panel Board
+
+The front panel board appears to be a flex circuit bonded to a rigid stiffener, with a tail that runs straight to the main board's connector. The stiffener side faces the front label and carries the eight LEDs in a black light pipe, the DIP switch, the reset button, and the USB-B port, along with the handwritten "M4" that comes up again in the DIP switch section.
+
 ![Front panel board with the USB-B port, reset button, DIP switch, and LED light pipe](/images/ETC_Mosaic_MSC4_Teardown/front_panel_board.jpg)
+
+Flipped over, the flex side is the nicest-looking part of the controller. The traces fan out from the tail to the LED, switch, and USB pins, and the through-hole parts are soldered from this side.
+
+![Underside of the front panel board, a gold flex circuit with traces fanning out from the integrated flex tail to the LED, switch, and USB pads, marked LPC Top Board - Rev 2/1, Pharos Architectural Controls](/images/ETC_Mosaic_MSC4_Teardown/front_panel_flex_bottom.jpg)
 
 ## Processor and Memory
 
