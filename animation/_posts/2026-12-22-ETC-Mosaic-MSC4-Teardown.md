@@ -74,7 +74,7 @@ There are two boards. The main board's silkscreen reads "PHAROS CONTROLS LPC-EVO
 
 ## Processor and Memory
 
-The main processor is an **NXP (Freescale) i.MX353**, a 532 MHz ARM1136J(F)-S applications processor. It's the i.MX35 variant without the 2.5D GPU. The i.MX35 family launched in 2009 (<a href="https://en.wikipedia.org/wiki/I.MX" target="_blank" rel="noopener">Wikipedia</a>), the same year as Mosaic.
+The main processor is an NXP (Freescale) i.MX353, a 532 MHz ARM1136J(F)-S applications processor. It's the i.MX35 variant without the 2.5D GPU. The i.MX35 family launched in 2009 (<a href="https://en.wikipedia.org/wiki/I.MX" target="_blank" rel="noopener">Wikipedia</a>), the same year as Mosaic.
 
 Next to it are a Micron DRAM and a Micron MT29F2G08ABAEA 2 Gbit NAND. Show data lives on the SD card, and ETC ships the MSC with a 2 GB card.
 
@@ -82,13 +82,13 @@ Next to it are a Micron DRAM and a Micron MT29F2G08ABAEA 2 Gbit NAND. Show data 
 
 ## Co-processor
 
-A **Microchip PIC24HJ64GP204** sits beside the i.MX353. ETC's <a href="https://support.etcconnect.com/ETC/Architectural/Mosaic/Mosaic_Controllers/Mosaic_Controller_Error_Codes" target="_blank" rel="noopener">error code list</a> confirms it has a job of its own: Serial and Input LEDs on solid means "coprocessor failure". Two AD8544 quad op-amps nearby give eight amplifiers, presumably one for each of the eight inputs.
+A Microchip PIC24HJ64GP204 sits beside the i.MX353. ETC's <a href="https://support.etcconnect.com/ETC/Architectural/Mosaic/Mosaic_Controllers/Mosaic_Controller_Error_Codes" target="_blank" rel="noopener">error code list</a> confirms it has a job of its own: Serial and Input LEDs on solid means "coprocessor failure". Two AD8544 quad op-amps nearby give eight amplifiers, presumably one for each of the eight inputs.
 
 ![Microchip PIC24HJ64GP204 co-processor](/images/ETC_Mosaic_MSC4_Teardown/pic24.jpg){: style="width: 75%; display: block; margin: 0 auto;"}
 
 ## DMX Interface
 
-Each DMX port has its own MAX485 transceiver, separated from the logic by dual high-speed optocouplers, with an **XP Power IU0505SA** isolated DC/DC converter (<a href="https://www.xppower.com/portals/0/pdfs/SF_IU.pdf" target="_blank" rel="noopener">datasheet</a>) powering the DMX side. Per ETC's install guide, the ports are by default not isolated from the controller's ground. Removing jumper JP1, just right of the DMX ports, makes them "optically isolated from the MSC's internal circuitry although not from each other". On this unit, JP1 is fitted.
+Each DMX port has its own MAX485 transceiver, separated from the logic by dual high-speed optocouplers, with an XP Power IU0505SA isolated DC/DC converter (<a href="https://www.xppower.com/portals/0/pdfs/SF_IU.pdf" target="_blank" rel="noopener">datasheet</a>) powering the DMX side. Per ETC's install guide, the ports are by default not isolated from the controller's ground. Removing jumper JP1, just right of the DMX ports, makes them "optically isolated from the MSC's internal circuitry although not from each other". On this unit, JP1 is fitted.
 
 ## Serial and MIDI
 
@@ -96,7 +96,7 @@ An LTC1387 handles RS-232 and RS-485 on the 3-pin serial terminal. A Sharp PC400
 
 ## Ethernet and Power
 
-A TI DP83848 PHY drives a TE MagJack. A **TI TPS23753A** PoE interface and flyback controller with a Coilcraft POE70P-12L transformer powers the board from the network. The 9 to 48 VDC input goes through a Schaffner RN202 common-mode choke to a **TI LM5575** buck regulator, rated for 6 to 75 V input. A DS3231 real-time clock with a CR2032 backup battery keeps time for the astronomical triggers.
+A TI DP83848 PHY drives a TE MagJack. A TI TPS23753A PoE interface and flyback controller with a Coilcraft POE70P-12L transformer powers the board from the network. The 9 to 48 VDC input goes through a Schaffner RN202 common-mode choke to a TI LM5575 buck regulator, rated for 6 to 75 V input. A DS3231 real-time clock with a CR2032 backup battery keeps time for the astronomical triggers.
 
 ## The DIP Switch
 
