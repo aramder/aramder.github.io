@@ -29,7 +29,7 @@ There are two boards. The main board's silkscreen reads "PHAROS CONTROLS LPC-EVO
    image="/images/ETC_Mosaic_MSC4_Teardown/main_board_top.jpg"
    alt="ETC Mosaic MSC main board, a Pharos LPC-EVO REV3, showing the NXP i.MX353 processor, Micron DRAM and NAND, PIC24 co-processor, DP83848 Ethernet PHY, PoE circuitry, two MAX485 DMX transceivers with optocouplers and an isolated DC/DC converter, MIDI and serial interfaces, and the input terminals"
    hotspots='[
-     {"x":49.5,"y":49.4,"label":"i.MX353","desc":"NXP (Freescale) i.MX353 applications processor, ARM1136J(F)-S at 532 MHz","url":"https://en.wikipedia.org/wiki/I.MX"},
+     {"x":49.5,"y":49.4,"label":"i.MX353","desc":"NXP (Freescale) i.MX353 applications processor, ARM1136J(F)-S at 532 MHz","url":"https://www.nxp.com/products/i.MX351"},
      {"x":33.7,"y":49.4,"label":"DRAM","desc":"Micron DRAM"},
      {"x":36.2,"y":62.5,"label":"MT29F2G08ABAEA","desc":"Micron 2 Gbit NAND flash"},
      {"x":14.1,"y":49.4,"label":"SD card","desc":"Memory card slot for show data. ETC ships the MSC with a 2 GB card."},
@@ -74,7 +74,7 @@ There are two boards. The main board's silkscreen reads "PHAROS CONTROLS LPC-EVO
 
 ## Processor and Memory
 
-The main processor is an NXP (Freescale) i.MX353, a 532 MHz ARM1136J(F)-S applications processor. It's the i.MX35 variant without the 2.5D GPU. The i.MX35 family launched in 2009 (<a href="https://en.wikipedia.org/wiki/I.MX" target="_blank" rel="noopener">Wikipedia</a>), the same year as Mosaic.
+The main processor is an NXP (Freescale) i.MX353, a 532 MHz ARM1136J(F)-S applications processor. It's the i.MX35 variant without the 2.5D GPU. The <a href="https://www.nxp.com/products/i.MX351" target="_blank" rel="noopener">i.MX35 family</a> launched in 2009, the same year as Mosaic, and NXP now lists it as End of Life. That presumably means a redesign of the Mosaic controller series is due, if ETC hasn't done one already.
 
 Next to it are a Micron DRAM and a Micron MT29F2G08ABAEA 2 Gbit NAND. Show data lives on the SD card, and ETC ships the MSC with a 2 GB card.
 
@@ -114,7 +114,9 @@ Here's the fun possibility: it might set the model. A few clues that potentially
 * All four positions are off on an MSC 4, which would fit "no limit" as the default.
 * Someone wrote "M4" on the board right next to it.
 
-It could just as easily be a service or factory reset mode, a factory test setting, or nothing at all. Probably not, but it could be. If you have an MSC 1 or MSC 2, I'd love to know how its switches are set.
+If that's what it does, the MSC range is one board sold at three prices, set by four switches. See [Rule of Acquisition #239](/Rules-of-Acquisition/): "Never be afraid to mislabel a product."
+
+It could just as easily be a service or factory reset mode, a factory test setting, or nothing at all. If you have an MSC 1 or MSC 2, I'd love to know how its switches are set.
 
 ## System Architecture
 
