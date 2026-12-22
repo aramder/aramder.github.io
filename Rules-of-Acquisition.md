@@ -74,8 +74,6 @@ It is essentially a sacred reframing of supply and demand: not mere economics, b
 
 The concept was most memorably explained in DS9: ["Treachery, Faith and the Great River"](https://memory-alpha.fandom.com/wiki/Treachery,_Faith_and_the_Great_River_(episode)), where Nog uses it to justify an elaborate chain of trades that ultimately produces exactly the item Chief O'Brien needed — demonstrating that if you trust the current, it provides.
 
-The Great Material Continuum is fictional, but it maps well onto how goods, favors, and opportunities actually move between people.
-
 ## Notes
 
 1. As late as 2151, the rule was quoted as slightly different: "Never allow family to stand in the way of **profit**" (where *profit* replaces *opportunity*). (ENT: ["Acquisition"](https://memory-alpha.fandom.com/wiki/Acquisition_(episode)))
