@@ -17,7 +17,7 @@ Impatient readers can skip straight to the [block diagram](/ETC-Mosaic-MSC4-Tear
 
 The MSC sits in an eight-unit-wide aluminum DIN rail enclosure, 90 x 144 x 58 mm per the datasheet. The upper tier carries MIDI IN and OUT, the RS-232/485 terminal, and DMX 1 and DMX 2. The lower tier has the eight input terminals, the Ethernet jack, and the 9 to 48 VDC power plug. A USB-B port, a pinhole reset button, and the memory card slot round it out.
 
-The eight status LEDs (Active, Ethernet, USB, MIDI, Serial, Inputs, DMX, and Output) and the ETC logo light through the front label and are invisible until lit. In the photo below, I'm shining a flashlight through the label from behind with the enclosure apart to show where they are.
+The eight status LEDs (Active, Ethernet, USB, MIDI, Serial, Inputs, DMX, and Output) and the ETC logo light through the front label. In the photo below, I'm shining a flashlight through the label from behind with the enclosure apart to show the effect. The illuminated ETC logo is a cute touch.
 
 ![Front label lit from behind with a flashlight, showing the eight status LED windows and the ETC logo](/images/ETC_Mosaic_MSC4_Teardown/label_backlit.jpg){: style="width: 50%; display: block; margin: 0 auto;"}
 
