@@ -123,6 +123,7 @@ The block diagram below shows how the major components *probably* interconnect, 
 ```mermaid
 graph LR
     classDef mcu fill:#e8985c,stroke:#333,color:#fff,font-weight:bold
+    classDef coproc fill:#f5c9a3,stroke:#333,color:#333,font-weight:bold
     classDef ic fill:#f5f0eb,stroke:#999,color:#333
     classDef conn fill:#dcedc8,stroke:#558b2f,color:#333,stroke-width:2px
     classDef storage fill:#fff3e0,stroke:#e65100,color:#333,stroke-width:2px
@@ -140,7 +141,7 @@ graph LR
         DRAM(["DRAM<br/>Micron"]):::storage <--> CPU
         NAND(["NAND<br/>MT29F2G08"]):::storage <--> CPU
         SD(["SD Card<br/>Show Data"]):::storage <--> CPU
-        PIC["Co-processor<br/>PIC24HJ64GP204"]:::ic <--> CPU
+        PIC["Co-processor<br/>PIC24HJ64GP204"]:::coproc <--> CPU
         RTC["RTC<br/>DS3231"]:::ic <--> CPU
         FP["Front Panel<br/>LEDs, Reset, USB, DIP"]:::display <-->|flex| CPU
     end
@@ -171,6 +172,7 @@ graph LR
 
 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;font-size:0.8em;font-family:sans-serif;">
   <span style="background:#e8985c;color:#fff;font-weight:bold;border:1px solid #333;padding:2px 8px;border-radius:3px;">Processor</span>
+  <span style="background:#f5c9a3;color:#333;font-weight:bold;border:1px solid #333;padding:2px 8px;border-radius:3px;">Co-processor</span>
   <span style="background:#f5f0eb;color:#333;border:1px solid #999;padding:2px 8px;border-radius:3px;">Integrated Circuit</span>
   <span style="background:#ffebee;color:#333;border:2px solid #c62828;padding:2px 8px;border-radius:3px;">Power</span>
   <span style="background:#dcedc8;color:#333;border:2px solid #558b2f;padding:2px 8px;border-radius:3px;">Connector</span>
