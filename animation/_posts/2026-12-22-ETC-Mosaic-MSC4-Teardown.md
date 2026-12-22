@@ -80,7 +80,7 @@ The front panel board is a flex circuit bonded to a rigid stiffener, with a tail
 
 ![Front panel board with the USB-B port, reset button, DIP switch, and LED light pipe](/images/ETC_Mosaic_MSC4_Teardown/front_panel_board.jpg)
 
-Flipped over, the flex side is the nicest-looking part of the controller. The traces fan out from the tail to the LED, switch, and USB pins, and the through-hole parts are soldered from this side.
+Flipped over, the flex side is the nicest-looking part of the controller. The traces fan out elegantly from the tail to the LED, switch, and USB pins, and the through-hole parts are soldered from this side.
 
 ![Underside of the front panel board, a gold flex circuit with traces fanning out from the integrated flex tail to the LED, switch, and USB pads, marked LPC Top Board - Rev 2/1, Pharos Architectural Controls](/images/ETC_Mosaic_MSC4_Teardown/front_panel_flex_bottom.jpg)
 
