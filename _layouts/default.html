@@ -29,11 +29,14 @@
             <p class="site-description">{{ site.description }}</p>
           </div>
 
-          <nav>
-            <a href="{{ site.baseurl }}/misadventures">Misadventures</a>
-            <a href="{{ site.baseurl }}/animation">Animation</a>
-            <a href="{{ site.baseurl }}/about">About</a>
-          </nav>
+          <div class="masthead-right">
+            <nav>
+              <a href="{{ site.baseurl }}/misadventures">Misadventures</a>
+              <a href="{{ site.baseurl }}/animation">Animation</a>
+              <a href="{{ site.baseurl }}/about">About</a>
+            </nav>
+            {% include search.html %}
+          </div>
         </header>
       </div>
     </div>

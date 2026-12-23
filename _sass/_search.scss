@@ -1,0 +1,163 @@
+// -------------------------------------------------------
+// Site-wide search box, in the masthead under the nav links.
+// Results render client-side from /search.json in a dropdown.
+// Markup and script: _includes/search.html
+// -------------------------------------------------------
+
+.masthead-right {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-left: 15px;
+
+  // Line the search box up with the left edge of the first link's text
+  nav a:first-child {
+    margin-left: 0;
+  }
+
+  @include mobile {
+    align-items: center;
+    width: 100%;
+    margin-left: 0;
+
+    nav a:first-child {
+      margin-left: 10px; // restore the mobile nav spacing
+    }
+  }
+}
+
+// Match the nav links' width: zero width so the box never widens the column,
+// min-width 100% so it stretches to whatever width the links set.
+.site-search {
+  position: relative;
+  width: 0;
+  min-width: 100%;
+
+  @include mobile {
+    width: 100%;
+    margin-top: 4px;
+  }
+}
+
+.site-search-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 10px;
+  font-family: $helveticaNeue;
+  font-size: 15px;
+  color: $white;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  -webkit-appearance: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  // Replace the browser's blue clear "x" with one that matches the header
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    margin-left: 6px;
+    cursor: pointer;
+    opacity: 0.7;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M1 1l10 10M11 1L1 11' stroke='%23ffffff' stroke-width='2' stroke-linecap='round'/></svg>") center / contain no-repeat;
+  }
+
+  &::-webkit-search-cancel-button:hover {
+    opacity: 1;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'><path d='M1 1l10 10M11 1L1 11' stroke='%23e8985c' stroke-width='2' stroke-linecap='round'/></svg>");
+  }
+
+  &:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.16);
+    border-color: $orangeLight;
+  }
+
+  // 16px keeps iOS Safari from zooming in on focus
+  @include mobile {
+    font-size: 16px;
+  }
+}
+
+.site-search-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: 560px;
+  max-width: calc(100vw - 20px);
+  z-index: 1000;
+  max-height: 70vh;
+  overflow-y: auto;
+  background: $white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  -webkit-font-smoothing: auto;
+
+  @include mobile {
+    width: 100%;
+  }
+}
+
+.site-search-count {
+  padding: 8px 14px;
+  font-family: $helveticaNeue;
+  font-size: 13px;
+  color: $gray;
+  border-bottom: 1px solid $lightGray;
+}
+
+.site-search-result {
+  display: block;
+  padding: 10px 14px;
+  color: $darkGray;
+  text-decoration: none;
+  border-bottom: 1px solid $lightGray;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover,
+  &.is-active {
+    background: $orangeLighter;
+    text-decoration: none;
+  }
+}
+
+.site-search-result-title {
+  display: block;
+  font-family: $helveticaNeue;
+  font-size: 17px;
+  font-weight: bold;
+  color: $blue;
+}
+
+.site-search-result-meta {
+  display: block;
+  font-size: 13px;
+  color: $gray;
+  margin-top: 1px;
+}
+
+.site-search-result-snippet {
+  display: block;
+  font-size: 14px;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+.site-search-results mark {
+  background: $orangeLighter;
+  color: inherit;
+  padding: 0 1px;
+  border-radius: 2px;
+  box-shadow: inset 0 -2px 0 $orangeLight;
+}

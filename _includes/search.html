@@ -1,0 +1,132 @@
+<!-- Site-wide search box in the masthead. Results come from /search.json and show in a dropdown under the box. -->
+<div class="site-search" role="search">
+  <input type="search" id="site-search-input" class="site-search-input" placeholder="Search posts" aria-label="Search posts" autocomplete="off" aria-controls="site-search-results" aria-expanded="false">
+  <div id="site-search-results" class="site-search-results" role="listbox" hidden></div>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('site-search-input');
+  var panel = document.getElementById('site-search-results');
+  var index = null, loading = null, active = -1, timer;
+
+  function load() {
+    if (!loading) {
+      loading = fetch('{{ site.baseurl }}/search.json')
+        .then(function (r) { return r.json(); })
+        .then(function (data) { index = data; })
+        .catch(function () { loading = null; });
+    }
+    return loading;
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function escapeRegExp(s) {
+    return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  // Escape each piece separately so a term like "amp" can't land inside an HTML entity.
+  function highlight(text, terms) {
+    var re = new RegExp('(' + terms.map(escapeRegExp).join('|') + ')', 'gi');
+    return text.split(re).map(function (part, i) {
+      return i % 2 ? '<mark>' + escapeHtml(part) + '</mark>' : escapeHtml(part);
+    }).join('');
+  }
+
+  // A window of text around the first matching term.
+  function snippet(content, terms) {
+    var lower = content.toLowerCase();
+    var pos = -1;
+    terms.forEach(function (t) {
+      var i = lower.indexOf(t);
+      if (i !== -1 && (pos === -1 || i < pos)) pos = i;
+    });
+    if (pos === -1) pos = 0;
+    var start = Math.max(0, pos - 60);
+    var end = Math.min(content.length, pos + 140);
+    if (start > 0) start = content.indexOf(' ', start) + 1 || start;
+    return (start > 0 ? '… ' : '') + content.slice(start, end).trim() + (end < content.length ? ' …' : '');
+  }
+
+  function close() {
+    panel.hidden = true;
+    input.setAttribute('aria-expanded', 'false');
+    active = -1;
+  }
+
+  function setActive(i) {
+    var items = panel.querySelectorAll('.site-search-result');
+    if (!items.length) return;
+    active = (i + items.length) % items.length;
+    items.forEach(function (el, n) { el.classList.toggle('is-active', n === active); });
+    items[active].scrollIntoView({ block: 'nearest' });
+  }
+
+  function run() {
+    var query = input.value.trim();
+    if (!query) { close(); return; }
+    if (!index) { load().then(run); return; }
+
+    var terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+    var results = [];
+    index.forEach(function (item) {
+      var title = item.title.toLowerCase();
+      var content = item.content.toLowerCase();
+      var score = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i];
+        var inTitle = title.indexOf(t) !== -1;
+        var inContent = content.indexOf(t) !== -1;
+        if (!inTitle && !inContent) return; // every term must match somewhere
+        if (inTitle) score += 10;
+        if (inContent) score += Math.min(content.split(t).length - 1, 10);
+      }
+      results.push({ item: item, score: score });
+    });
+    results.sort(function (a, b) { return b.score - a.score; });
+
+    var count = results.length === 1 ? '1 result' : results.length + ' results';
+    panel.innerHTML = '<div class="site-search-count">' + (results.length ? count : 'No results') + '</div>' +
+      results.map(function (r) {
+        var it = r.item;
+        var category = it.category && it.category !== 'page' ? it.category.charAt(0).toUpperCase() + it.category.slice(1) : '';
+        var meta = [it.date, category].filter(Boolean).join(' · ');
+        return '<a class="site-search-result" role="option" href="' + escapeHtml(it.url) + '">' +
+          '<span class="site-search-result-title">' + highlight(it.title, terms) + '</span>' +
+          (meta ? '<span class="site-search-result-meta">' + escapeHtml(meta) + '</span>' : '') +
+          '<span class="site-search-result-snippet">' + highlight(snippet(it.content, terms), terms) + '</span>' +
+          '</a>';
+      }).join('');
+    panel.hidden = false;
+    input.setAttribute('aria-expanded', 'true');
+    active = -1;
+  }
+
+  input.addEventListener('focus', function () { load(); if (input.value.trim()) run(); });
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(run, 120);
+  });
+
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive(active + 1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
+    else if (e.key === 'Enter') {
+      var items = panel.querySelectorAll('.site-search-result');
+      var target = items[active >= 0 ? active : 0];
+      if (!panel.hidden && target) window.location.href = target.href;
+    } else if (e.key === 'Escape') {
+      if (panel.hidden) { input.value = ''; } else { close(); }
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.site-search')) close();
+  });
+})();
+</script>
