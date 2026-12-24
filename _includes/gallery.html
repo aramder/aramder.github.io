@@ -15,6 +15,8 @@
     cols    — fixed column count: 2, 3, or 4 (optional; default is responsive auto-fill)
     group   — GLightbox gallery group name (optional; default "post-gallery"). Use distinct
               names to keep multiple galleries on the same page navigating independently.
+    ratio   — thumbnail aspect ratio, e.g. "4/3" (optional; default square). Use the images'
+              own ratio to show them whole, such as screenshots.
 
   Notes:
     - Each thumbnail links directly to the full-size image via GLightbox.
@@ -34,7 +36,7 @@
        class="gallery-item glightbox{% if alt_text != '' %} gallery-item--captioned{% endif %}"
        data-gallery="{% if include.group %}{{ include.group }}{% else %}post-gallery{% endif %}"
        {% if alt_text != "" %}data-glightbox="title: {{ alt_text }}"{% endif %}>
-      <span class="gallery-item__thumb">
+      <span class="gallery-item__thumb"{% if include.ratio %} style="aspect-ratio: {{ include.ratio }};"{% endif %}>
         <img src="{{ img_src }}"
              alt="{{ alt_text }}"
              class="no-lightbox"
