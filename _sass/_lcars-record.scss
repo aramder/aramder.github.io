@@ -1,0 +1,245 @@
+// -------------------------------------------------------
+// The About page as an LCARS personnel record (LCARS mode only).
+// Markup: about.md. Front matter lcars_record: true marks the page
+// (_layouts/page.html), so its plain title hides in LCARS mode.
+//
+// The record follows the on-screen personnel file convention: a header
+// band with the record kind and a stardate, the name large, a framed
+// photo beside labeled data rows, then the service record in date order
+// and the free-text notes. No insignia or copied screen art.
+// -------------------------------------------------------
+
+// Pieces for one look only.
+.lx-only {
+  display: none;
+}
+
+html[data-theme="lcars"] {
+  .lx-only { display: block; }
+  .classic-only { display: none; }
+
+  .has-lcars-record > h1 { display: none; }
+
+  // Header band: a pill end, the record kind, a long bar, the stardate.
+  .lx-record-head {
+    display: flex;
+    align-items: center;
+    gap: var(--lx-gap);
+    height: 30px;
+    font-family: var(--lx-font);
+    font-size: 17px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    &::before {
+      content: "";
+      flex: 0 0 40px;
+      align-self: stretch;
+      background: var(--lx-orange);
+      border-radius: 15px 0 0 15px;
+    }
+
+    .lx-record-kind,
+    .lx-record-stardate {
+      display: flex;
+      align-items: center;
+      align-self: stretch;
+      padding: 0 14px;
+      color: var(--lx-on-fill);
+      background: var(--lx-orange);
+    }
+
+    .lx-record-kind {
+      flex: 1 1 auto;
+    }
+
+    .lx-record-stardate {
+      flex: 0 0 auto;
+      gap: 0.4em;
+      background: var(--lx-african-violet);
+      border-radius: 0 15px 15px 0;
+      padding-right: 18px;
+    }
+  }
+
+  // The name, large, as the screen's title.
+  h2.lx-record-name {
+    display: block;
+    margin: 18px 0 22px;
+    font-size: 48px;
+    line-height: 1;
+    letter-spacing: 2px;
+    color: var(--lx-orange);
+
+    &::before,
+    &::after { display: none; }
+  }
+
+  .lx-record-body {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+  }
+
+  // Photo in a frame: a violet column on the left, rounded at both ends,
+  // and a code tag under the picture.
+  .lx-record-photo {
+    margin: 0;
+    padding-left: 20px;
+    position: relative;
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 14px;
+      background: var(--lx-african-violet);
+      border-radius: 7px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      margin: 0;
+    }
+
+    figcaption {
+      display: flex;
+      justify-content: space-between;
+      margin-top: var(--lx-gap);
+      padding: 4px 10px;
+      font-family: var(--lx-font);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-style: normal;
+      color: var(--lx-on-fill);
+      background: var(--lx-african-violet);
+      border-radius: 0 12px 12px 0;
+    }
+  }
+
+  // Data rows: a colored label block, black text right-aligned, then the
+  // value in capitals on the dark well.
+  .lx-record-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--lx-gap);
+    margin: 0;
+
+    > div {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: var(--lx-gap);
+      min-height: 44px;
+    }
+
+    dt {
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 4px 12px;
+      font-family: var(--lx-font);
+      font-size: 15px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--lx-on-fill);
+      background: var(--c, var(--lx-african-violet));
+      border-radius: 22px 0 0 22px;
+    }
+
+    dd {
+      display: block;
+      margin: 0;
+      padding: 11px 14px 9px;
+      font-family: var(--lx-font);
+      font-size: 20px;
+      line-height: 1.2;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--lx-almond-creme);
+      background: var(--lx-well);
+    }
+  }
+
+  // Service record: one row per posting, newest first.
+  .lx-service {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--lx-gap);
+
+    li {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      grid-template-rows: auto auto;
+      column-gap: 16px;
+      margin: 0;
+      padding: 0;
+      max-width: none;
+    }
+
+    li::marker { content: ""; }
+
+    .lx-service-dates {
+      grid-row: 1 / 3;
+      align-self: stretch;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-end;
+      padding: 8px 12px;
+      font-family: var(--lx-font);
+      font-size: 16px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--lx-on-fill);
+      background: var(--lx-butterscotch);
+      border-radius: 18px 0 0 18px;
+    }
+
+    li:nth-child(3n + 2) .lx-service-dates { background: var(--lx-african-violet); }
+    li:nth-child(3n + 3) .lx-service-dates { background: var(--lx-almond); }
+
+    .lx-service-org {
+      padding-top: 6px;
+      font-family: var(--lx-font);
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--lx-orange);
+    }
+
+    .lx-service-role {
+      padding: 2px 0 10px;
+      font-size: 16px;
+      line-height: 1.45;
+      color: var(--lx-text);
+    }
+  }
+
+  @include mobile {
+    h2.lx-record-name { font-size: 34px; }
+
+    .lx-record-head { font-size: 14px; letter-spacing: 1px; }
+
+    .lx-record-body { grid-template-columns: minmax(0, 1fr); }
+
+    .lx-record-photo { max-width: 260px; }
+
+    .lx-record-fields > div,
+    .lx-service li { grid-template-columns: 112px minmax(0, 1fr); }
+
+    .lx-record-fields dt { font-size: 12px; letter-spacing: 0.5px; padding: 4px 8px; }
+    .lx-record-fields dd { font-size: 17px; }
+
+    .lx-service .lx-service-dates { font-size: 14px; padding: 6px 8px; }
+  }
+}
