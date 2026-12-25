@@ -3,7 +3,7 @@ layout: page
 title: Rules of Acquisition
 permalink: /Rules-of-Acquisition/
 ---
-![The Rules of Acquisition Open Book](/images/misc/rules_of_acquisition_open.png){: style="width: 75%; display: block; margin: 0 auto;"}
+![The Rules of Acquisition, open book](/images/misc/rules_of_acquisition_open.png){: style="width: 75%; display: block; margin: 0 auto;"}
 
 The Rules of Acquisition are the sacred precepts of Ferengi commerce — a codified business bible first introduced by the first Grand Nagus, Gint. Quoted constantly throughout *Star Trek: Deep Space Nine* and beyond, they serve as both satirical commentary on capitalism and genuine in-universe law.
 

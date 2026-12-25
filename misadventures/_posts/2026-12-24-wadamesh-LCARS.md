@@ -3,7 +3,7 @@ layout: post
 category: misadventures
 title: wadamesh-lcars - an LCARS Skin for the LilyGo T-Deck
 ---
-![wadamesh-lcars Home screen in the desktop simulator: clock, radio, RAM, unread and GPS widgets in LCARS fields, with the colored sidebar and top elbow](/images/wadamesh_LCARS/sim-home.png){: style="width: 75%; display: block; margin: 0 auto;"}
+![The wadamesh-lcars home screen in the desktop simulator: clock, radio, RAM, unread and GPS widgets in LCARS fields, with the colored sidebar and top elbow](/images/wadamesh_LCARS/sim-home.png){: style="width: 75%; display: block; margin: 0 auto;"}
 
 wadamesh-lcars is an LCARS-style skin for [wadamesh](https://github.com/ALLFATHER-BV/wadamesh){:target="_blank"}, the touchscreen MeshCore firmware, on the LilyGo T-Deck and T-Deck Plus. It's a follow-up of sorts to the [Anytone LCARS graphics](/Anytone-LCARS/), except this time the whole interface gets the treatment, not just the wallpaper.<!--more-->
 
@@ -15,7 +15,7 @@ The firmware's desktop simulator runs the real UI on a computer at the T-Deck's 
 
 {% include gallery.html cols="2" ratio="4/3" group="wadamesh-lcars-screens"
    images="/images/wadamesh_LCARS/sim-home.png, /images/wadamesh_LCARS/sim-chats.png, /images/wadamesh_LCARS/sim-data.png, /images/wadamesh_LCARS/sim-tenforward.png, /images/wadamesh_LCARS/sim-settings.png, /images/wadamesh_LCARS/device-hardware.png"
-   alts="Home widgets, The chats list, A direct message with Data, The Ten Forward room, Settings, The Device page on a T-Deck Plus"
+   alts="Home widgets, The chats list, A direct message with Data, The Ten Forward room, Settings, The device page on a T-Deck Plus"
 %}
 
 ## What's Different
@@ -38,9 +38,11 @@ Today the skin builds only for the T-Deck and T-Deck Plus. The Plus is the board
 
 ## Installing
 
-![The wadamesh-lcars browser installer: an LCARS frame with an Install button, the procedure, and the release details](/images/wadamesh_LCARS/installer.png)
+![The wadamesh-lcars browser installer: an LCARS frame with an install button, the procedure, and the release details](/images/wadamesh_LCARS/installer.png)
 
-The [installer page](https://aramd.net/wadamesh-lcars/install/){:target="_blank"} is one button that always flashes the latest release, over USB-C from Chrome or Edge on a computer (it uses Web Serial, which Firefox and Safari don't have). Plug in the T-Deck, press Install and pick the port. Leaving "Erase device" unticked keeps your settings, contacts and chats.
+The installer page is one button that always flashes the latest release, over USB-C from Chrome or Edge on a computer (it uses Web Serial, which Firefox and Safari don't have). Plug in the T-Deck, press Install and pick the port. Leaving "Erase device" unticked keeps your settings, contacts and chats.
+
+{% include lcars-button.html url="https://aramd.net/wadamesh-lcars/install/" label="Install wadamesh-lcars" code="aramd.net/wadamesh-lcars/install" new_tab="true" %}
 
 Back up first, with Settings > Backups > Export on the device. That file holds your node's private key, so keep it private. If the T-Deck doesn't show up as a port, switch it off, hold the trackball down while switching it back on, and try again.
 

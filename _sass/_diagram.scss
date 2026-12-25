@@ -1,0 +1,115 @@
+// -------------------------------------------------------
+// Mermaid diagrams: a height cap in the post, and a full-window viewer.
+// Click a diagram (or its Expand button) to open it fitted to the window,
+// zoom with the buttons, Ctrl + wheel, or + and -, and drag or scroll to pan.
+// Script: the Mermaid module at the bottom of _layouts/default.html.
+// -------------------------------------------------------
+
+.mermaid {
+  position: relative;
+
+  // Tall diagrams shrink to fit this height; the viewer shows them full size.
+  svg {
+    max-height: 640px;
+    cursor: zoom-in;
+
+    @include mobile {
+      max-height: 480px;
+    }
+  }
+}
+
+.diagram-expand {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  font-family: $helveticaNeue;
+  font-size: 13px;
+  line-height: 1;
+  color: $gray;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 5px 9px;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    color: $orange;
+    border-color: $orangeLight;
+    outline: none;
+  }
+}
+
+.diagram-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  background: $cream;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.diagram-viewer-bar {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 10px 12px;
+
+  button {
+    min-width: 40px;
+    font-family: $helveticaNeue;
+    font-size: 15px;
+    line-height: 1;
+    color: $darkGray;
+    background: $white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      color: $orange;
+      border-color: $orangeLight;
+      outline: none;
+    }
+  }
+}
+
+.diagram-viewer-stage {
+  flex: 1 1 auto;
+  overflow: auto;
+  cursor: grab;
+  touch-action: pan-x pan-y pinch-zoom;
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
+
+  // The diagram sits centered while it fits, and scrolls once it is larger.
+  > .diagram-viewer-canvas {
+    display: flex;
+    min-width: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    padding: 10px 20px 30px;
+
+    > svg {
+      margin: auto;
+      max-width: none !important;
+      max-height: none;
+      flex: 0 0 auto;
+    }
+  }
+}
+
+html.diagram-viewer-open {
+  overflow: hidden;
+}

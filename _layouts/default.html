@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
+    {% include lcars-head.html %}
     <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.name }} – {{ site.description }}</title>
 
     {% include meta.html %}
@@ -19,6 +20,28 @@
   </head>
 
   <body>
+    <!-- LCARS mode frame pieces: hidden unless <html data-theme="lcars">. -->
+    <div class="lx-elbow lx-elbow-top" aria-hidden="true"><span class="lx-code">01-{{ site.time | date: "%y%j" }}</span></div>
+    <div class="lx-rail" role="navigation" aria-label="Site menu">
+      <span class="lx-elbow lx-elbow-lower" aria-hidden="true"><span class="lx-code">02-1701</span></span>
+      {% comment %} LCARS menus are context-sensitive: the rail offers only where you can go,
+         so the page you are on is left out, and the header readout says where you are.
+         A post keeps its section's block, which leads back to that section's list. {% endcomment %}
+      {% assign lx_here = "" %}
+      {% if page.url == "/" or page.url == "/index.html" %}{% assign lx_here = "home" %}
+      {% elsif page.url == "/misadventures/" or page.url == "/misadventures/index.html" %}{% assign lx_here = "misadventures" %}
+      {% elsif page.url == "/animation/" or page.url == "/animation/index.html" %}{% assign lx_here = "animation" %}
+      {% elsif page.url == "/about/" %}{% assign lx_here = "about" %}{% endif %}
+      {% if lx_here != "home" %}<a href="{{ site.baseurl }}/" style="--c: var(--lx-orange)"><span class="lx-item">Home</span><span class="lx-code">03-0047</span></a>{% endif %}
+      {% if lx_here != "misadventures" %}<a href="{{ site.baseurl }}/misadventures" style="--c: var(--lx-butterscotch)"><span class="lx-item">Misadventures</span><span class="lx-code">04-1864</span></a>{% endif %}
+      {% if lx_here != "animation" %}<a href="{{ site.baseurl }}/animation" style="--c: var(--lx-african-violet)"><span class="lx-item">Animation</span><span class="lx-code">05-4077</span></a>{% endif %}
+      {% if lx_here != "about" %}<a href="{{ site.baseurl }}/about" style="--c: var(--lx-bluey)"><span class="lx-item">About</span><span class="lx-code">06-0451</span></a>{% endif %}
+      <span class="lx-fill" style="--c: var(--lx-lilac)" aria-hidden="true"><span class="lx-code">07-{{ site.posts.size | prepend: "00" | slice: -2, 2 }}</span></span>
+      <span class="lx-fill lx-fill-grow" style="--c: var(--lx-dusty-mauve)" aria-hidden="true"></span>
+      <span class="lx-fill" style="--c: var(--lx-almond)" aria-hidden="true"><span class="lx-code">08-2364</span></span>
+    </div>
+    <div class="lx-elbow lx-elbow-bot" aria-hidden="true"><span class="lx-code">LCARS</span></div>
+
     <div class="wrapper-masthead">
       <div class="container">
         <header class="masthead clearfix">
@@ -31,14 +54,23 @@
 
           <div class="masthead-right">
             <nav>
-              <a href="{{ site.baseurl }}/misadventures">Misadventures</a>
-              <a href="{{ site.baseurl }}/animation">Animation</a>
-              <a href="{{ site.baseurl }}/about">About</a>
+              <a href="{{ site.baseurl }}/misadventures"{% if lx_here == "misadventures" %} aria-current="page"{% endif %}>Misadventures</a>
+              <a href="{{ site.baseurl }}/animation"{% if lx_here == "animation" %} aria-current="page"{% endif %}>Animation</a>
+              <a href="{{ site.baseurl }}/about"{% if lx_here == "about" %} aria-current="page"{% endif %}>About</a>
             </nav>
             {% include search.html %}
+            {% capture lx_where %}{% if lx_here != "" %}{{ lx_here }}{% elsif page.categories.size > 0 %}{{ page.categories | first }}{% endif %}{% endcapture %}
+            {% if lx_where != "" %}<p class="lx-readout" aria-hidden="true"><span class="lx-readout-label">{% if lx_here == "" %}Section{% else %}Location{% endif %}</span> {{ lx_where }}</p>{% endif %}
           </div>
         </header>
       </div>
+      <div class="lx-bar lx-bar-top" aria-hidden="true">
+        <span class="lx-arm" style="--f: 5"></span><span style="--f: .5; --c: var(--lx-orange)"></span><span style="--f: 3; --c: var(--lx-almond-creme)"></span><span style="--f: 1.2; --c: var(--lx-african-violet)"></span>
+      </div>
+    </div>
+
+    <div class="lx-bar lx-bar-lower" aria-hidden="true">
+      <span class="lx-arm" style="--f: 5"></span><span style="--f: .5; --c: var(--lx-almond-creme)"></span><span style="--f: 3; --c: var(--lx-butterscotch)"></span><span style="--f: 1.2; --c: var(--lx-african-violet)"></span>
     </div>
 
     <div id="main" role="main" class="container">
@@ -49,7 +81,13 @@
       <div class="container">
         <footer class="footer">
           {% include svg-icons.html %}
+          <div class="theme-switch">
+            <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">LCARS mode</button>
+          </div>
         </footer>
+      </div>
+      <div class="lx-bar lx-bar-bot" aria-hidden="true">
+        <span class="lx-arm" style="--f: 5"></span><span style="--f: .5; --c: var(--lx-almond)"></span><span style="--f: 3; --c: var(--lx-dirty-mauve)"></span><span style="--f: 1.2; --c: var(--lx-almond-creme)"></span>
       </div>
     </div>
 
@@ -62,7 +100,19 @@
       diameter: 56,
       backgroundColor: '#e8985c',
       textColor: '#ffffff'
-    })</script>
+    });
+    // The library's button is a div: make it reachable and usable from the keyboard.
+    (function () {
+      var b = document.getElementById('back-to-top');
+      if (!b) return;
+      b.setAttribute('role', 'button');
+      b.setAttribute('tabindex', '0');
+      b.setAttribute('aria-label', 'Back to top');
+      b.insertAdjacentHTML('beforeend', '<span class="lx-top-label" aria-hidden="true">Top</span><span class="lx-top-code" aria-hidden="true">00-01</span>');
+      b.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); }
+      });
+    })();</script>
 
     <!-- GLightbox JS -->
     <script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
@@ -158,25 +208,162 @@
       });
     </script>
 
-    <!-- Mermaid.js for inline diagrams -->
+    <!-- Mermaid.js for inline diagrams. Re-rendered when the theme changes. -->
     <script type="module">
       import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-      mermaid.initialize({
-        startOnLoad: false,
-        theme: 'neutral',
-        themeVariables: {
-          background: 'transparent'
-        }
-      });
       // Convert ```mermaid code blocks (rendered by Kramdown as <code class="language-mermaid">) into Mermaid containers
       document.querySelectorAll('code.language-mermaid').forEach(el => {
         const pre = el.parentElement;
         const div = document.createElement('div');
         div.classList.add('mermaid');
+        div.dataset.src = el.textContent;
         div.textContent = el.textContent;
         pre.parentNode.replaceChild(div, pre);
       });
-      await mermaid.run();
+      const themes = {
+        classic: { theme: 'neutral', themeVariables: { background: 'transparent' } },
+        lcars: {
+          theme: 'base',
+          themeVariables: {
+            background: 'transparent',
+            fontFamily: 'Antonio, "Arial Narrow", sans-serif',
+            primaryColor: '#000000',
+            primaryTextColor: '#fcc19f',
+            primaryBorderColor: '#eb943a',
+            secondaryColor: '#1d1208',
+            tertiaryColor: '#1a1206',
+            lineColor: '#8899ff',
+            textColor: '#fcc19f',
+            clusterBkg: '#1a1206',
+            clusterBorder: '#9d698a',
+            edgeLabelBackground: '#000000'
+          }
+        }
+      };
+      async function render() {
+        const nodes = document.querySelectorAll('.mermaid');
+        if (!nodes.length) return;
+        const mode = document.documentElement.dataset.theme === 'lcars' ? 'lcars' : 'classic';
+        mermaid.initialize(Object.assign({ startOnLoad: false }, themes[mode]));
+        nodes.forEach(n => { n.removeAttribute('data-processed'); n.textContent = n.dataset.src; });
+        await mermaid.run({ nodes });
+        nodes.forEach(n => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'diagram-expand';
+          b.textContent = 'Expand';
+          b.setAttribute('aria-label', 'Expand diagram');
+          n.appendChild(b);
+        });
+      }
+
+      // Full-window viewer: the diagram fitted to the window, zoom and pan.
+      const viewer = document.createElement('div');
+      viewer.className = 'diagram-viewer';
+      viewer.hidden = true;
+      viewer.setAttribute('role', 'dialog');
+      viewer.setAttribute('aria-modal', 'true');
+      viewer.setAttribute('aria-label', 'Diagram viewer');
+      viewer.innerHTML =
+        '<div class="diagram-viewer-bar">' +
+          '<button type="button" data-zoom="out" aria-label="Zoom out">\u2212</button>' +
+          '<button type="button" data-zoom="fit">Fit</button>' +
+          '<button type="button" data-zoom="in" aria-label="Zoom in">+</button>' +
+          '<button type="button" data-zoom="close">Close</button>' +
+        '</div>' +
+        '<div class="diagram-viewer-stage"><div class="diagram-viewer-canvas"></div></div>';
+      document.body.appendChild(viewer);
+      const stage = viewer.querySelector('.diagram-viewer-stage');
+      const canvas = viewer.querySelector('.diagram-viewer-canvas');
+      let svg = null, baseW = 0, baseH = 0, scale = 1, opener = null;
+
+      function size(s, cx, cy) {
+        // Keep the point under (cx, cy) in the stage still while zooming.
+        const r = stage.getBoundingClientRect();
+        cx = cx === undefined ? r.width / 2 : cx;
+        cy = cy === undefined ? r.height / 2 : cy;
+        const fx = (stage.scrollLeft + cx) / Math.max(canvas.scrollWidth, 1);
+        const fy = (stage.scrollTop + cy) / Math.max(canvas.scrollHeight, 1);
+        scale = Math.min(Math.max(s, 0.5), 8);
+        svg.style.width = (baseW * scale) + 'px';
+        svg.style.height = (baseH * scale) + 'px';
+        stage.scrollLeft = fx * canvas.scrollWidth - cx;
+        stage.scrollTop = fy * canvas.scrollHeight - cy;
+      }
+
+      function open(node) {
+        const src = node.querySelector('svg');
+        if (!src) return;
+        opener = document.activeElement;
+        svg = src.cloneNode(true);
+        svg.removeAttribute('style');
+        svg.removeAttribute('width');
+        svg.removeAttribute('height');
+        canvas.replaceChildren(svg);
+        viewer.hidden = false;
+        document.documentElement.classList.add('diagram-viewer-open');
+        const vb = src.viewBox.baseVal;
+        const r = stage.getBoundingClientRect();
+        const fit = Math.min((r.width - 40) / vb.width, (r.height - 40) / vb.height);
+        baseW = vb.width * fit;
+        baseH = vb.height * fit;
+        size(1);
+        stage.scrollLeft = 0;
+        stage.scrollTop = 0;
+        viewer.querySelector('[data-zoom="close"]').focus();
+      }
+
+      function close() {
+        viewer.hidden = true;
+        canvas.replaceChildren();
+        document.documentElement.classList.remove('diagram-viewer-open');
+        if (opener && opener.focus) opener.focus();
+      }
+
+      document.addEventListener('click', e => {
+        const node = e.target.closest('.mermaid');
+        if (node && !viewer.contains(node) && (e.target.closest('.diagram-expand') || e.target.closest('svg'))) open(node);
+      });
+      viewer.querySelector('.diagram-viewer-bar').addEventListener('click', e => {
+        const z = e.target.closest('button');
+        if (!z) return;
+        if (z.dataset.zoom === 'in') size(scale * 1.4);
+        else if (z.dataset.zoom === 'out') size(scale / 1.4);
+        else if (z.dataset.zoom === 'fit') size(1);
+        else close();
+      });
+      document.addEventListener('keydown', e => {
+        if (viewer.hidden) return;
+        if (e.key === 'Escape') close();
+        else if (e.key === '+' || e.key === '=') size(scale * 1.4);
+        else if (e.key === '-') size(scale / 1.4);
+        else if (e.key === '0') size(1);
+      });
+      stage.addEventListener('wheel', e => {
+        if (!e.ctrlKey && !e.metaKey) return;   // plain wheel scrolls; Ctrl + wheel zooms
+        e.preventDefault();
+        const r = stage.getBoundingClientRect();
+        size(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top);
+      }, { passive: false });
+      // Drag to pan with a mouse; touch keeps its own scrolling.
+      let drag = null;
+      stage.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop };
+        stage.classList.add('is-dragging');
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener('pointermove', e => {
+        if (!drag) return;
+        stage.scrollLeft = drag.l - (e.clientX - drag.x);
+        stage.scrollTop = drag.t - (e.clientY - drag.y);
+      });
+      ['pointerup', 'pointercancel'].forEach(t => stage.addEventListener(t, () => {
+        drag = null;
+        stage.classList.remove('is-dragging');
+      }));
+      document.addEventListener('themechange', render);
+      await render();
     </script>
   </body>
 </html>

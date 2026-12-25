@@ -1,0 +1,1125 @@
+// -------------------------------------------------------
+// LCARS mode: an optional skin, switched from the toggle in the footer.
+// Everything here is scoped to html[data-theme="lcars"], so the classic
+// look is untouched. Theme script: _includes/lcars-head.html.
+// Frame markup (elbows, rail, bars): _layouts/default.html.
+//
+// Based on the wadamesh-lcars style guide (design/lcars/ in that repo).
+// The frame, menu and headings are LCARS. Post text stays in a plain
+// readable font: readability beats decoration.
+//
+// Unofficial fan styling. LCARS and STAR TREK are trademarks of CBS
+// Studios Inc.; this site is not affiliated with or endorsed by them.
+// Colors: the LCARS Classic palette from TheLCARS.com.
+// -------------------------------------------------------
+
+// Frame pieces exist in every page but only show in LCARS mode.
+.lx-elbow,
+.lx-rail,
+.lx-bar,
+.lx-readout,
+.lx-top-label,
+.lx-top-code,
+.lx-link-label {
+  display: none;
+}
+
+// The mode toggle at the bottom of the page, classic look.
+.theme-switch {
+  margin-top: 10px;
+}
+
+.theme-toggle {
+  font-family: $helveticaNeue;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.75);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+
+  &:hover,
+  &:focus-visible {
+    color: $white;
+    border-color: $orangeLight;
+    outline: none;
+  }
+}
+
+html[data-theme="lcars"] {
+  // The 15 LCARS Classic colors.
+  --lx-orange: #eb943a;
+  --lx-butterscotch: #ea9c72;
+  --lx-almond: #d29b7f;
+  --lx-almond-creme: #fcc19f;
+  --lx-barley: #edb378;
+  --lx-bluey: #8899ff;
+  --lx-african-violet: #baa4e5;
+  --lx-lilac: #8a72a7;
+  --lx-true-mauve: #c082a9;
+  --lx-dusty-mauve: #9d698a;
+  --lx-dirty-mauve: #7a506d;
+  --lx-subdued-sienna: #c47d69;
+  --lx-red: #cf4f4f;
+  --lx-mars: #ff2200;
+  --lx-brown: #895129;
+
+  // Roles.
+  --lx-text: #f0ddcf;          // body copy: almond creme, lifted for long reading
+  --lx-heading: var(--lx-african-violet);
+  --lx-accent: var(--lx-orange);
+  --lx-link: var(--lx-bluey);
+  --lx-frame-top: var(--lx-bluey);
+  --lx-frame-bottom: var(--lx-red);
+  --lx-on-fill: #000;
+  --lx-well: #1a1206;
+  --lx-line: #3a2a1c;
+
+  // Geometry. The rules, from the reference stills:
+  // - Each elbow is one band of color. Its outer curve and inner curve turn at the
+  //   same corner, and its bar runs off flush with the outer edge.
+  // - The outer curve is wide and shallow: as wide as the column, as tall as the
+  //   bar plus the inner curve and a little more.
+  // - Bars are thin next to the column, and the elbow's color runs a long way
+  //   along its bar before the first gap.
+  // - The header is a double elbow: the upper elbow bends down into its bar, a gap,
+  //   then the lower elbow bends out of the next bar into the column. The two bars
+  //   run side by side with their breaks lined up.
+  // - Codes sit in a straight part of a piece, never in a curve.
+  --lx-gap: 6px;
+  --lx-rail: 170px;
+  --lx-arm: 18px;          // bar thickness
+  --lx-fillet: 30px;       // inner curve radius
+  --lx-outer-x: var(--lx-rail);                                        // outer curve, across
+  --lx-outer-y: calc(var(--lx-arm) + var(--lx-fillet) + 22px);       // outer curve, down
+  --lx-inset: 48px;
+
+  --lx-font: Antonio, "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+
+  background: #000;
+
+  // ------------------------------------------------------------- frame
+  //
+  //   elbow.top   | header . . . . . . . . . . . . . search
+  //   (bends down)| ===== bar.top =========================)
+  //   ------------+------------------------------------------  gap
+  //   elbow.lower | ===== bar.lower =======================)
+  //   rail menu   | main
+  //   rail blocks |
+  //   ------------+------------------------------------------  gap
+  //   elbow.bot   | footer: icons . . . . . . . . . . toggle
+  //   (bends down)| ===== bar.bot =========================)
+
+  body {
+    display: grid;
+    grid-template-columns: var(--lx-rail) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    row-gap: var(--lx-gap);
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #000;
+    color: var(--lx-text);
+  }
+
+  .lx-elbow {
+    display: block;
+    position: relative;
+    background: var(--ec);
+    color: var(--lx-on-fill);
+    font-family: var(--lx-font);
+
+    // The inner curve: a square beside the column in the elbow's color, minus a
+    // quarter circle, sitting on (or under) the bar.
+    &::after {
+      content: "";
+      position: absolute;
+      left: 100%;
+      width: var(--lx-fillet);
+      height: var(--lx-fillet);
+      background: var(--ec);
+      pointer-events: none;
+    }
+
+    .lx-code {
+      position: absolute;
+      right: 10px;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+  }
+
+  // Elbows that bend down into a bar at their foot: the outer curve at the bottom
+  // left, the inner curve above the bar, the code at the top right.
+  .lx-elbow-top,
+  .lx-elbow-bot {
+    border-bottom-left-radius: var(--lx-outer-x) var(--lx-outer-y);
+    min-height: calc(var(--lx-outer-y) + 30px);
+
+    &::after {
+      bottom: var(--lx-arm);
+      -webkit-mask: radial-gradient(circle at 100% 0, transparent var(--lx-fillet), #000 calc(var(--lx-fillet) + 0.5px));
+              mask: radial-gradient(circle at 100% 0, transparent var(--lx-fillet), #000 calc(var(--lx-fillet) + 0.5px));
+    }
+
+    .lx-code { top: 8px; }
+  }
+
+  .lx-elbow-top {
+    --ec: var(--lx-frame-top);
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .lx-elbow-bot {
+    --ec: var(--lx-frame-bottom);
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  // The lower elbow bends up out of its bar into the column: the outer curve at
+  // the top left, the inner curve under the bar, the code at the bottom right.
+  .lx-elbow-lower {
+    --ec: var(--lx-subdued-sienna);
+    flex: 0 0 auto;
+    height: calc(var(--lx-outer-y) + 34px);
+    border-top-left-radius: var(--lx-outer-x) var(--lx-outer-y);
+
+    &::after {
+      top: var(--lx-arm);
+      -webkit-mask: radial-gradient(circle at 100% 100%, transparent var(--lx-fillet), #000 calc(var(--lx-fillet) + 0.5px));
+              mask: radial-gradient(circle at 100% 100%, transparent var(--lx-fillet), #000 calc(var(--lx-fillet) + 0.5px));
+    }
+
+    .lx-code { bottom: 6px; }
+  }
+
+  // Segmented bars. The first segment (.lx-arm) joins its elbow: same color, no
+  // gap. All three bars share their proportions, so their breaks line up.
+  .lx-bar {
+    display: flex;
+    gap: var(--lx-gap);
+    height: var(--lx-arm);
+    flex: 0 0 auto;
+
+    > span {
+      background: var(--c, var(--lx-accent));
+      flex: var(--f, 1) 1 0;
+      min-width: 12px;
+    }
+
+    > span:last-child {
+      border-radius: 0 calc(var(--lx-arm) / 2) calc(var(--lx-arm) / 2) 0;
+    }
+  }
+
+  .lx-bar-top > .lx-arm { --c: var(--lx-frame-top); }
+  .lx-bar-lower > .lx-arm { --c: var(--lx-subdued-sienna); }
+  .lx-bar-bot > .lx-arm { --c: var(--lx-frame-bottom); }
+
+  .lx-bar-lower {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  // The rail: the lower elbow, then the site menu as stacked blocks (a readable
+  // word at the top left, a small code at the bottom right), then filler blocks
+  // down to the bottom elbow.
+  .lx-rail {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    display: flex;
+    flex-direction: column;
+    gap: var(--lx-gap);
+    min-height: 0;
+    font-family: var(--lx-font);
+
+    > a,
+    > .lx-fill {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--c, var(--lx-african-violet));
+      color: var(--lx-on-fill);
+      text-decoration: none;
+      padding: 6px 10px 5px;
+      min-height: 66px;
+      box-sizing: border-box;
+    }
+
+    > .lx-fill {
+      justify-content: flex-end;
+      min-height: 44px;
+    }
+
+    > .lx-fill-grow {
+      flex: 1 1 auto;
+      min-height: 60px;
+    }
+
+    > a:hover,
+    > a:focus-visible {
+      background: var(--lx-almond-creme);
+      color: var(--lx-on-fill);
+      outline: none;
+    }
+
+    .lx-item {
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+
+    > a .lx-code,
+    > .lx-fill .lx-code {
+      align-self: flex-end;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+  }
+
+  // ---------------------------------------------------------- header
+
+  .wrapper-masthead {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin: 0;
+    background: none;
+    min-height: calc(var(--lx-outer-y) + 30px);
+
+    > .container {
+      flex: 1 1 auto;
+      max-width: none;
+      margin: 0;
+      padding: 0 4px 10px var(--lx-inset);
+      box-sizing: border-box;
+      display: flex;
+    }
+  }
+
+  .masthead {
+    flex: 1 1 auto;
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .site-avatar {
+    display: none;
+  }
+
+  .site-name {
+    font-family: var(--lx-font);
+    font-weight: 700;
+    font-size: 46px;
+    line-height: 1;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    a {
+      color: var(--lx-accent);
+    }
+
+    a:hover {
+      color: var(--lx-almond-creme);
+    }
+  }
+
+  .site-description {
+    margin-top: 6px;
+    font-family: var(--lx-font);
+    font-size: 19px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--lx-link);
+  }
+
+  // The rail is the menu on wide screens.
+  .masthead-right {
+    width: 280px;
+
+    > nav {
+      display: none;
+    }
+  }
+
+  .site-search {
+    width: 100%;
+  }
+
+  // Where you are: the screen's title, right-aligned under the search box.
+  .lx-readout {
+    display: block;
+    margin: 12px 0 0;
+    text-align: right;
+    font-family: var(--lx-font);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--lx-heading);
+  }
+
+  .lx-readout-label {
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: var(--lx-almond);
+    margin-right: 6px;
+  }
+
+  .site-search-input {
+    font-family: var(--lx-font);
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: var(--lx-almond-creme);
+    background: #000;
+    border: 2px solid var(--lx-accent);
+    border-radius: 999px;
+    padding: 5px 16px;
+
+    &::placeholder {
+      color: var(--lx-almond);
+      text-transform: uppercase;
+    }
+
+    &:focus {
+      background: var(--lx-well);
+      border-color: var(--lx-almond-creme);
+      outline: none;
+    }
+  }
+
+  .site-search-results {
+    background: #000;
+    border: 2px solid var(--lx-accent);
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  }
+
+  .site-search-count {
+    font-family: var(--lx-font);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--lx-almond);
+    border-bottom-color: var(--lx-line);
+  }
+
+  .site-search-result {
+    color: var(--lx-text);
+    border-bottom-color: var(--lx-line);
+
+    &:hover,
+    &.is-active {
+      background: var(--lx-well);
+    }
+  }
+
+  .site-search-result-title {
+    font-family: var(--lx-font);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--lx-link);
+  }
+
+  .site-search-result-meta {
+    font-family: var(--lx-font);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--lx-butterscotch);
+  }
+
+  .site-search-result-snippet {
+    color: var(--lx-text);
+  }
+
+  .site-search-results mark {
+    background: var(--lx-accent);
+    color: var(--lx-on-fill);
+    box-shadow: none;
+  }
+
+  // ------------------------------------------------------------ main
+
+  #main {
+    grid-column: 2;
+    grid-row: 3;
+    max-width: none;
+    margin: 0;
+    padding: 34px 4px 40px var(--lx-inset);
+    box-sizing: border-box;
+    min-width: 0;
+
+    > * {
+      max-width: 920px;
+    }
+  }
+
+  // Type. Headings are LCARS; body text stays in the classic sans for reading.
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--lx-font);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    line-height: 1.15;
+  }
+
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--lx-accent);
+    margin: 0 0 18px;
+
+    a { color: var(--lx-accent); }
+    a:hover { color: var(--lx-almond-creme); }
+  }
+
+  // Section heading as a bar: a pill end, the title, a long rule.
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--lx-gap);
+    margin: 42px 0 16px;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--lx-heading);
+
+    &::before,
+    &::after {
+      content: "";
+      align-self: stretch;
+      background: var(--lx-heading);
+      min-height: 24px;
+    }
+
+    &::before {
+      flex: 0 0 34px;
+      border-radius: 12px 0 0 12px;
+    }
+
+    &::after {
+      flex: 1 1 auto;
+      border-radius: 0 12px 12px 0;
+    }
+  }
+
+  h3 {
+    margin: 30px 0 10px;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--lx-butterscotch);
+  }
+
+  h4, h5, h6 {
+    font-size: 19px;
+    font-weight: 400;
+    color: var(--lx-african-violet);
+  }
+
+  a {
+    color: var(--lx-link);
+
+    &:hover,
+    &:active {
+      color: var(--lx-almond-creme);
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--lx-almond-creme);
+    outline-offset: 2px;
+  }
+
+  strong, b {
+    color: var(--lx-barley);
+  }
+
+  ul li::marker,
+  ol li::marker {
+    color: var(--lx-accent);
+  }
+
+  ul {
+    list-style-type: square;
+  }
+
+  ::selection {
+    color: #000;
+    background: var(--lx-accent);
+  }
+
+  ::-moz-selection {
+    color: #000;
+    background: var(--lx-accent);
+  }
+
+  // Post lists and posts.
+  .posts > .post {
+    padding-bottom: 34px;
+    margin-bottom: 30px;
+    border-bottom: 0;
+    position: relative;
+
+    // A thin segmented divider between posts.
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(to right,
+        var(--lx-dirty-mauve) 0 62%, #000 62% calc(62% + 6px),
+        var(--lx-lilac) calc(62% + 6px) 84%, #000 84% calc(84% + 6px),
+        var(--lx-almond) calc(84% + 6px) 100%);
+    }
+
+    &:last-child::after {
+      display: none;
+    }
+  }
+
+  .post {
+    .read-more {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 20px 4px 34px;
+      font-family: var(--lx-font);
+      font-size: 17px;
+      letter-spacing: 1.5px;
+      color: var(--lx-on-fill);
+      background: var(--lx-accent);
+      border-radius: 999px;
+      text-align: right;
+
+      &:hover,
+      &:focus-visible {
+        background: var(--lx-almond-creme);
+        color: var(--lx-on-fill);
+      }
+    }
+
+    blockquote {
+      border-left: 8px solid var(--lx-lilac);
+      border-radius: 4px 0 0 4px;
+      color: var(--lx-african-violet);
+    }
+  }
+
+  .date {
+    margin-top: 30px;
+    font-family: var(--lx-font);
+    font-style: normal;
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--lx-butterscotch);
+  }
+
+  // Tables: a colored header band, quiet rows.
+  table {
+    th, td {
+      border: 1px solid var(--lx-line);
+    }
+
+    th {
+      background: var(--lx-accent);
+      color: var(--lx-on-fill);
+      font-family: var(--lx-font);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+      background: #110b05;
+    }
+  }
+
+  // Code.
+  code {
+    color: var(--lx-barley);
+  }
+
+  :not(pre) > code {
+    background: var(--lx-well);
+    border-radius: 3px;
+    padding: 1px 4px;
+  }
+
+  div.highlight {
+    background: #0b0703;
+    border: 1px solid var(--lx-line);
+    border-left: 6px solid var(--lx-accent);
+    box-shadow: none;
+  }
+
+  // Captions and media.
+  .video-player.has-caption figcaption,
+  figcaption,
+  .gallery-item__caption {
+    color: var(--lx-almond);
+  }
+
+  .ai-tip {
+    background: #000;
+    border: 1px solid var(--lx-line);
+    border-left: 4px solid var(--lx-accent);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+
+    strong { color: var(--lx-almond-creme); }
+    p { color: var(--lx-text); }
+    a { color: var(--lx-link); }
+  }
+
+  // Diagrams: the Expand button and the full-window viewer as LCARS pills on black.
+  .diagram-expand,
+  .diagram-viewer-bar button {
+    font-family: var(--lx-font);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--lx-on-fill);
+    background: var(--lx-african-violet);
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 14px 5px 22px;
+    text-align: right;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--lx-on-fill);
+      background: var(--lx-almond-creme);
+    }
+  }
+
+  .diagram-viewer {
+    background: #000;
+  }
+
+  .diagram-viewer-bar {
+    gap: var(--lx-gap);
+
+    button[data-zoom="close"] {
+      background: var(--lx-orange);
+    }
+  }
+
+  .diagram-viewer-stage {
+    scrollbar-color: var(--lx-accent) var(--lx-well);
+  }
+
+  // Back to top: a segmented pill. A violet cap, a gap, then the orange body with
+  // TOP in black and a small code. It switches on and off rather than sliding,
+  // and sits above the footer so it never covers the mode toggle.
+  #back-to-top {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    width: 118px;
+    height: 44px;
+    right: 20px;
+    bottom: 96px;
+    box-sizing: border-box;
+    padding: 0 16px 0 0;
+    border-radius: 22px;
+    background:
+      linear-gradient(to right,
+        var(--lx-african-violet) 0 30px,
+        #000 30px calc(30px + var(--lx-gap)),
+        var(--lx-orange) calc(30px + var(--lx-gap)) 100%);
+    box-shadow: none;
+    color: var(--lx-on-fill);
+    font-family: var(--lx-font);
+    text-transform: uppercase;
+    transition: none;
+
+    svg {
+      display: none;
+    }
+
+    .lx-top-label {
+      display: block;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: 1.5px;
+    }
+
+    .lx-top-code {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      line-height: 1;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background:
+        linear-gradient(to right,
+          var(--lx-african-violet) 0 30px,
+          #000 30px calc(30px + var(--lx-gap)),
+          var(--lx-almond-creme) calc(30px + var(--lx-gap)) 100%);
+      outline: none;
+    }
+
+    &.hidden {
+      bottom: 96px;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    @include mobile {
+      width: 92px;
+      height: 36px;
+      right: 12px;
+      bottom: 72px;
+      padding-right: 12px;
+
+      &.hidden { bottom: 72px; }
+
+      .lx-top-label { font-size: 16px; }
+      .lx-top-code { display: none; }
+    }
+  }
+
+  // The photo viewer's caption is an h4 holding the image's alt text: keep it as
+  // written, in the reading font, not as an LCARS heading.
+  .glightbox-container .gslide-title {
+    font-family: $helvetica;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 1.4;
+  }
+
+  // ---------------------------------------------------------- footer
+
+  .wrapper-footer {
+    grid-column: 2;
+    grid-row: 4;
+    margin: 0;
+    background: none;
+    justify-content: flex-end;
+    display: flex;
+    flex-direction: column;
+
+    > .container {
+      max-width: none;
+      margin: 0;
+      padding: 0 4px 0 var(--lx-inset);
+      box-sizing: border-box;
+    }
+  }
+
+  footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 0 6px;
+    text-align: left;
+  }
+
+  // Contact links as pills: the service's symbol in black on the left, its name
+  // on the right. The symbols are plain one-color marks, drawn as masks.
+  footer > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 120px;
+    height: 36px;
+    box-sizing: border-box;
+    padding: 0 18px 0 14px;
+    border-radius: 18px;
+    background: var(--c, var(--lx-african-violet));
+    color: var(--lx-on-fill);
+    font-family: var(--lx-font);
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--lx-almond-creme);
+      color: var(--lx-on-fill);
+      outline: none;
+    }
+
+    .svg-icon {
+      flex: 0 0 auto;
+      width: 20px;
+      height: 20px;
+      background: var(--lx-on-fill);
+      -webkit-mask-position: center;
+              mask-position: center;
+      -webkit-mask-size: contain;
+              mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+              mask-repeat: no-repeat;
+    }
+
+    .lx-link-label {
+      display: block;
+      line-height: 1;
+    }
+  }
+
+  footer > a:has(.email) { --c: var(--lx-butterscotch); }
+  footer > a:has(.github) { --c: var(--lx-african-violet); }
+  footer > a:has(.linkedin) { --c: var(--lx-bluey); }
+
+  .svg-icon.email {
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2' y='5' width='20' height='14' rx='1.5' fill='none' stroke='%23000' stroke-width='2.2'/><path d='M3 6.5l9 7 9-7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'/></svg>");
+            mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect x='2' y='5' width='20' height='14' rx='1.5' fill='none' stroke='%23000' stroke-width='2.2'/><path d='M3 6.5l9 7 9-7' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round'/></svg>");
+  }
+
+  .svg-icon.github {
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3'/></svg>");
+            mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3'/></svg>");
+  }
+
+  .svg-icon.linkedin {
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 18 18'><path d='M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45z'/></svg>");
+            mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='3 3 18 18'><path d='M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zm1.78 13.02H3.56V9h3.56v11.45z'/></svg>");
+  }
+
+  .theme-switch {
+    margin: 0 0 0 auto;
+  }
+
+  .theme-toggle {
+    font-family: var(--lx-font);
+    font-size: 17px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--lx-on-fill);
+    background: var(--lx-african-violet);
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 20px 5px 40px;
+
+    &:hover,
+    &:focus-visible {
+      background: var(--lx-almond-creme);
+      color: var(--lx-on-fill);
+    }
+  }
+
+  // --------------------------------------------------- narrow screens
+  // The rail thins to a colored stripe and the menu moves into the header
+  // as a row of pills.
+
+  @include mobile {
+    --lx-rail: 22px;
+    --lx-arm: 10px;
+    --lx-fillet: 14px;
+    --lx-outer-y: calc(var(--lx-arm) + var(--lx-fillet) + 8px);
+    --lx-inset: 16px;
+    --lx-gap: 4px;
+
+    body {
+      padding: 8px;
+    }
+
+    .lx-elbow .lx-code,
+    .lx-rail .lx-item,
+    .lx-rail .lx-code {
+      display: none;
+    }
+
+    .lx-rail > a,
+    .lx-rail > .lx-fill {
+      min-height: 40px;
+      padding: 0;
+    }
+
+    .wrapper-masthead {
+      min-height: 0;
+
+      > .container {
+        padding: 0 0 16px var(--lx-inset);  // clear the inner curve
+      }
+    }
+
+    .masthead {
+      align-items: stretch;
+      text-align: left;
+    }
+
+    .site-info {
+      margin: 0;
+    }
+
+    .site-name {
+      font-size: 34px;
+    }
+
+    .site-description {
+      font-size: 16px;
+    }
+
+    .masthead-right {
+      width: 100%;
+      align-items: stretch;
+      margin-top: 10px;
+
+      > nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 6px;
+        margin: 0;
+
+        a {
+          margin: 0;
+          padding: 4px 14px 3px 18px;
+          font-family: var(--lx-font);
+          font-size: 16px;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          color: var(--lx-on-fill);
+          background: var(--lx-butterscotch);
+          border-radius: 999px;
+
+          &:hover { background: var(--lx-almond-creme); }
+        }
+
+        a:nth-child(2) { background: var(--lx-african-violet); }
+        a:nth-child(3) { background: var(--lx-bluey); }
+
+        // As in the rail: the page you are on is not offered.
+        a[aria-current="page"] { display: none; }
+      }
+    }
+
+    .lx-readout {
+      text-align: left;
+      font-size: 20px;
+      margin-top: 10px;
+    }
+
+    #main {
+      padding: 22px 0 28px var(--lx-inset);
+    }
+
+    h1 {
+      font-size: 30px;
+    }
+
+    h2 {
+      font-size: 21px;
+
+      &::before { flex-basis: 18px; }
+    }
+
+    .theme-switch {
+      margin-left: 0;
+      flex-basis: 100%;
+    }
+
+    .wrapper-footer > .container {
+      padding-left: var(--lx-inset);
+    }
+  }
+}
+
+// -------------------------------------------------------
+// Large LCARS call-to-action button (_includes/lcars-button.html).
+// LCARS in both looks: a violet cap, a black gap, then an orange body with
+// the label in black, right-aligned, and a small code under it.
+// -------------------------------------------------------
+
+.lcars-button-row {
+  margin: 24px 0;
+}
+
+// Scoped under the row so it outranks the LCARS mode link colors.
+.lcars-button-row .lcars-button {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  max-width: 560px;
+  min-height: 72px;
+  text-decoration: none;
+  font-family: Antonio, "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  color: #000;
+  background: transparent;   // the gap shows the page behind it
+  border-radius: 36px;
+  padding: 0;
+  box-sizing: border-box;
+
+  .lcars-button-cap {
+    flex: 0 0 56px;
+    background: #baa4e5;
+    border-radius: 36px 0 0 36px;
+  }
+
+  .lcars-button-body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 8px 32px 8px 20px;
+    background: var(--lb-body, #eb943a);
+    border-radius: 0 36px 36px 0;
+  }
+
+  .lcars-button-label {
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 1.5px;
+  }
+
+  .lcars-button-code {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    opacity: 0.8;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: #000;
+    outline: none;
+
+    .lcars-button-body {
+      background: #fcc19f;
+    }
+  }
+
+  &:focus-visible {
+    box-shadow: 0 0 0 3px #fcc19f;
+  }
+
+  @include mobile {
+    min-height: 60px;
+
+    .lcars-button-cap { flex-basis: 36px; }
+    .lcars-button-body { padding-right: 24px; }
+    .lcars-button-label { font-size: 22px; }
+    .lcars-button-code { font-size: 12px; }
+  }
+}

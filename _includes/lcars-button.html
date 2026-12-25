@@ -1,0 +1,15 @@
+{% comment %}
+  A large LCARS-style call-to-action button, in both the classic and LCARS looks.
+  Usage: {% include lcars-button.html url="https://..." label="Install wadamesh-lcars" code="aramd.net/wadamesh-lcars/install" %}
+  Optional: new_tab="true", color (a CSS color for the body, default LCARS orange).
+  Styles: _sass/_lcars.scss (.lcars-button). Loads the Antonio font if the page has not.
+{% endcomment %}
+<p class="lcars-button-row"><a class="lcars-button" href="{{ include.url }}"{% if include.new_tab %} target="_blank" rel="noopener"{% endif %}{% if include.color %} style="--lb-body: {{ include.color }}"{% endif %}><span class="lcars-button-cap" aria-hidden="true"></span><span class="lcars-button-body"><span class="lcars-button-label">{{ include.label }}</span>{% if include.code %}<span class="lcars-button-code">{{ include.code }}</span>{% endif %}</span></a></p>
+<script>
+  if (!document.getElementById('lx-font')) {
+    var l = document.createElement('link');
+    l.id = 'lx-font'; l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap';
+    document.head.appendChild(l);
+  }
+</script>

@@ -1,0 +1,51 @@
+<!--
+  LCARS mode: an optional LCARS-style skin for this site, switched from the page footer.
+  Unofficial fan styling. LCARS and STAR TREK are trademarks of CBS Studios Inc.; this site
+  is not affiliated with or endorsed by them. Colors: the LCARS Classic palette from
+  TheLCARS.com. Antonio font: SIL Open Font License 1.1.
+
+  This script runs before the page draws, so a saved choice never flashes the classic look.
+  ?theme=lcars or ?theme=classic in the URL sets the choice too.
+-->
+<script>
+  (function () {
+    var root = document.documentElement, KEY = 'site-theme';
+    function loadFont() {
+      if (document.getElementById('lx-font')) return;
+      var l = document.createElement('link');
+      l.id = 'lx-font'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap';
+      document.head.appendChild(l);
+    }
+    function apply(mode) {
+      if (mode === 'lcars') { root.setAttribute('data-theme', 'lcars'); loadFont(); }
+      else root.removeAttribute('data-theme');
+      var b = document.querySelectorAll('[data-theme-toggle]');
+      for (var i = 0; i < b.length; i++) {
+        b[i].textContent = mode === 'lcars' ? 'Classic mode' : 'LCARS mode';
+        b[i].setAttribute('aria-pressed', mode === 'lcars' ? 'true' : 'false');
+      }
+    }
+    var mode = null;
+    try {
+      var q = /[?&]theme=(lcars|classic)\b/.exec(location.search);
+      if (q) localStorage.setItem(KEY, q[1]);
+      mode = localStorage.getItem(KEY);
+    } catch (e) {
+      var q2 = /[?&]theme=(lcars|classic)\b/.exec(location.search);
+      if (q2) mode = q2[1];
+    }
+    apply(mode);
+    document.addEventListener('DOMContentLoaded', function () {
+      apply(root.getAttribute('data-theme') === 'lcars' ? 'lcars' : 'classic');
+      document.addEventListener('click', function (e) {
+        var t = e.target.closest && e.target.closest('[data-theme-toggle]');
+        if (!t) return;
+        var next = root.getAttribute('data-theme') === 'lcars' ? 'classic' : 'lcars';
+        try { localStorage.setItem(KEY, next); } catch (err) {}
+        apply(next);
+        document.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+      });
+    });
+  })();
+</script>
