@@ -5,11 +5,29 @@
   TheLCARS.com. Antonio font: SIL Open Font License 1.1.
 
   This script runs before the page draws, so a saved choice never flashes the classic look.
-  ?theme=lcars or ?theme=classic in the URL sets the choice too.
+  The choice is kept in a first-party cookie (site-theme, one year) and in localStorage,
+  and is applied again when the browser restores a page from its back/forward cache or
+  another tab changes it. ?theme=lcars or ?theme=classic in the URL sets it too.
 -->
 <script>
   (function () {
     var root = document.documentElement, KEY = 'site-theme';
+    function valid(m) { return m === 'lcars' || m === 'classic' ? m : null; }
+    function readCookie() {
+      var m = /(?:^|;\s*)site-theme=(lcars|classic)\b/.exec(document.cookie);
+      return m ? m[1] : null;
+    }
+    function read() {
+      var m = readCookie();
+      if (!m) { try { m = valid(localStorage.getItem(KEY)); } catch (e) {} }
+      return m;
+    }
+    function save(m) {
+      document.cookie = KEY + '=' + m + '; path=/; max-age=31536000; SameSite=Lax' +
+        (location.protocol === 'https:' ? '; Secure' : '');
+      try { localStorage.setItem(KEY, m); } catch (e) {}
+    }
+    function current() { return root.getAttribute('data-theme') === 'lcars' ? 'lcars' : 'classic'; }
     function loadFont() {
       if (document.getElementById('lx-font')) return;
       var l = document.createElement('link');
@@ -26,26 +44,31 @@
         b[i].setAttribute('aria-pressed', mode === 'lcars' ? 'true' : 'false');
       }
     }
-    var mode = null;
-    try {
-      var q = /[?&]theme=(lcars|classic)\b/.exec(location.search);
-      if (q) localStorage.setItem(KEY, q[1]);
-      mode = localStorage.getItem(KEY);
-    } catch (e) {
-      var q2 = /[?&]theme=(lcars|classic)\b/.exec(location.search);
-      if (q2) mode = q2[1];
+    // Switch to a mode and tell the page (diagrams re-render) if it changed.
+    function sync(mode) {
+      mode = mode || 'classic';
+      var changed = mode !== current();
+      apply(mode);
+      if (changed) document.dispatchEvent(new CustomEvent('themechange', { detail: mode }));
     }
-    apply(mode);
+
+    var q = /[?&]theme=(lcars|classic)\b/.exec(location.search);
+    if (q) save(q[1]);
+    apply(q ? q[1] : read());
+
     document.addEventListener('DOMContentLoaded', function () {
-      apply(root.getAttribute('data-theme') === 'lcars' ? 'lcars' : 'classic');
+      apply(current());
       document.addEventListener('click', function (e) {
         var t = e.target.closest && e.target.closest('[data-theme-toggle]');
         if (!t) return;
-        var next = root.getAttribute('data-theme') === 'lcars' ? 'classic' : 'lcars';
-        try { localStorage.setItem(KEY, next); } catch (err) {}
-        apply(next);
-        document.dispatchEvent(new CustomEvent('themechange', { detail: next }));
+        var next = current() === 'lcars' ? 'classic' : 'lcars';
+        save(next);
+        sync(next);
       });
     });
+    // Back and Forward can show a page from memory without running this script again.
+    window.addEventListener('pageshow', function (e) { if (e.persisted) sync(read()); });
+    // Another tab changed the mode.
+    window.addEventListener('storage', function (e) { if (e.key === KEY) sync(valid(e.newValue)); });
   })();
 </script>
