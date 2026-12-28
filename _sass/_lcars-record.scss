@@ -223,6 +223,20 @@ html[data-theme="lcars"] {
       line-height: 1.45;
       color: var(--lx-text);
     }
+
+    // One line per instrument or project within a posting.
+    .lx-service-item {
+      display: block;
+      margin-top: 6px;
+
+      b {
+        margin-right: 6px;
+        font-family: var(--lx-font);
+        font-weight: 400;
+        letter-spacing: 1px;
+        color: var(--lx-african-violet);
+      }
+    }
   }
 
   @include mobile {
