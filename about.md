@@ -24,7 +24,7 @@ lcars_record: true
   <div class="lx-record-body">
     <figure class="lx-record-photo">
       <img src="/images/profile_portrait.jpg" alt="Portrait of Aram Dergevorkian, smiling, wearing a headlamp, in front of a red sculpture frame">
-      <figcaption><span>Image</span> <span>01-2017</span></figcaption>
+      <figcaption><span>Image</span> <span>November 29, 2026</span></figcaption>
     </figure>
 
     <dl class="lx-record-fields">
@@ -44,8 +44,7 @@ lcars_record: true
     <li><span class="lx-service-dates">2023 &ndash; present</span><span class="lx-service-org">Los Angeles Live Steamers Railroad Museum</span><span class="lx-service-role">Member. The only fully signal controlled scale railroad in the United States.</span></li>
     <li><span class="lx-service-dates">2022 &ndash; present</span><span class="lx-service-org">Luminavolt LLC</span><span class="lx-service-role">Electronics consulting: animatronics and control systems for live entertainment, and custom electronics for product development.</span></li>
     <li><span class="lx-service-dates">2016 &ndash; 2024</span><span class="lx-service-org">Jet Propulsion Laboratory</span><span class="lx-service-role">Intern from 2016, full time from 2021. Instrument Command and Data Handling for OTTER (Surface Biology and Geology), Digital Backend Electronics Cognizant Engineer for EZIE MEM, and Motor Electronics Cognizant Engineer for PREFIRE.</span></li>
-    <li><span class="lx-service-dates">2017 &ndash; 2018</span><span class="lx-service-org">Artistic Entertainment Services</span><span class="lx-service-role">Part time. TwinkleWorks LED lighting products and UL 508A industrial control panels.</span></li>
-    <li><span class="lx-service-dates">2015 &ndash; 2016</span><span class="lx-service-org">UCLA ELFIN CubeSat</span><span class="lx-service-role">Communications subsystem team: radio and antenna testing, and ground station tests.</span></li>
+    <li><span class="lx-service-dates">2017 &ndash; 2018</span><span class="lx-service-org">Artistic Entertainment Services</span><span class="lx-service-role">Part time. Managed production of TwinkleWorks LED lighting products and assembled UL 508A industrial control panels.</span></li>
     <li><span class="lx-service-dates">2011 &ndash; 2019</span><span class="lx-service-org">La Ca&ntilde;ada Flintridge Tournament of Roses Association</span><span class="lx-service-role">Electronics and construction teams, and the board of directors. Designed and built a new animatronic control system.</span></li>
   </ol>
 
