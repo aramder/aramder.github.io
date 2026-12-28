@@ -20,7 +20,12 @@
 .lx-readout,
 .lx-top-label,
 .lx-top-code,
-.lx-link-label {
+.lx-link-label,
+.lx-results,
+.lx-record-bar,
+.lx-record-code,
+.lx-record-meta,
+.lx-record-foot {
   display: none;
 }
 
@@ -565,31 +570,181 @@ html[data-theme="lcars"] {
     background: var(--lx-accent);
   }
 
-  // Post lists and posts.
-  .posts > .post {
-    padding-bottom: 34px;
-    margin-bottom: 30px;
-    border-bottom: 0;
-    position: relative;
+  // Post records: the lists on Home and the section pages (_includes/post-list.html).
+  // Each post is a record in its own bracket, as search results in a database:
+  //
+  //   elbow ======= arm =======  == ==== ==)
+  //   code | TITLE
+  //        | RECORD: 034  SECTION: ...  FILED: ...
+  //        | picture and summary
+  //   elbow ======= arm =======  ===  READ MORE )
+  //
+  // Records are set apart by the bracket and a black gap, never a divider line. The
+  // bracket has its section's rail color, so Home shows which section a post is in.
+  .posts {
+    --rc-col: 64px;       // column
+    --rc-top: 12px;       // top bar
+    --rc-foot: 32px;      // foot bar: tall enough to hold Read More
+    --rc-fillet: 22px;    // inner curve
+    --rc-arm: 46%;        // how far the bracket's color runs along both bars
+    --rc-more: 150px;     // Read More
+  }
 
-    // A thin segmented divider between posts.
-    &::after {
+  #main > .posts {
+    max-width: 1000px;
+  }
+
+  // The line above the records: what is listed, and how many.
+  .lx-results {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 30px;
+    font-family: var(--lx-font);
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--lx-heading);
+  }
+
+  .lx-results-title { font-weight: 700; }
+
+  .lx-results-rule {
+    flex: 1 1 auto;
+    height: 24px;
+    background: var(--lx-lilac);
+  }
+
+  .lx-results-count {
+    color: var(--lx-almond-creme);
+  }
+
+  .posts > .post {
+    --rc: var(--lx-almond);
+    --rc-2: var(--lx-almond-creme);
+    --rc-3: var(--lx-orange);
+    position: relative;
+    margin: 0 0 40px;
+    padding: calc(var(--rc-top) + 24px) 0 calc(var(--rc-foot) + 24px) calc(var(--rc-col) + 28px);
+    border-bottom: 0;
+
+    &[data-section="misadventures"] { --rc: var(--lx-butterscotch); }
+    &[data-section="animation"] { --rc: var(--lx-african-violet); }
+
+    // Vary the short segments so the records don't read as one repeated block.
+    &:nth-of-type(3n + 2) { --rc-2: var(--lx-true-mauve); --rc-3: var(--lx-barley); }
+    &:nth-of-type(3n) { --rc-2: var(--lx-orange); --rc-3: var(--lx-lilac); }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    // The bracket: one shape. Three borders in one color give the column and both
+    // arms, and the elliptical radius gives the outer and inner curves together.
+    &::before {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
+      top: 0;
       bottom: 0;
-      height: 6px;
-      border-radius: 3px;
-      background: linear-gradient(to right,
-        var(--lx-dirty-mauve) 0 62%, #000 62% calc(62% + 6px),
-        var(--lx-lilac) calc(62% + 6px) 84%, #000 84% calc(84% + 6px),
-        var(--lx-almond) calc(84% + 6px) 100%);
+      left: 0;
+      width: var(--rc-arm);
+      box-sizing: border-box;
+      border: 0 solid var(--rc);
+      border-width: var(--rc-top) 0 var(--rc-foot) var(--rc-col);
+      border-top-left-radius: calc(var(--rc-col) + var(--rc-fillet)) calc(var(--rc-top) + var(--rc-fillet));
+      border-bottom-left-radius: calc(var(--rc-col) + var(--rc-fillet)) calc(var(--rc-foot) + var(--rc-fillet));
+      pointer-events: none;
     }
 
-    &:last-child::after {
-      display: none;
+    > h1 {
+      margin: 0 0 8px;
+      font-size: 36px;
     }
+  }
+
+  .lx-record-bar {
+    display: flex;
+    gap: var(--lx-gap);
+    position: absolute;
+    top: 0;
+    left: calc(var(--rc-arm) + var(--lx-gap));
+    right: 0;
+    height: var(--rc-top);
+
+    // The first segment is half height, as on the show's database screens.
+    > span { background: var(--rc-2); flex: 1 1 0; }
+    > span:nth-child(1) { height: 50%; }
+    > span:nth-child(2) { background: var(--rc-3); flex-grow: 5; }
+    > span:nth-child(3) {
+      background: var(--rc);
+      flex-grow: 2;
+      border-radius: 0 calc(var(--rc-top) / 2) calc(var(--rc-top) / 2) 0;
+    }
+  }
+
+  .post:nth-of-type(even) > .lx-record-bar {
+    > span:nth-child(1) { flex-grow: 4; }
+    > span:nth-child(2) { flex-grow: 1; }
+  }
+
+  // The record number, in the straight part of the column.
+  .lx-record-code {
+    display: block;
+    position: absolute;
+    top: calc(var(--rc-top) + var(--rc-fillet) + 10px);
+    left: 0;
+    width: var(--rc-col);
+    box-sizing: border-box;
+    padding-right: 8px;
+    text-align: right;
+    font-family: var(--lx-font);
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: var(--lx-on-fill);
+  }
+
+  .lx-record-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 24px;
+    margin: 0 0 20px;
+    font-family: var(--lx-font);
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    > div { display: flex; gap: 6px; }
+    > div:first-child { display: none; }   // the column shows the number
+    dt { color: var(--lx-african-violet); font-weight: 400; }
+    dt::after { content: ":"; }
+    dd { margin: 0; color: var(--lx-almond-creme); }
+  }
+
+  .lx-record-foot {
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: calc(var(--rc-arm) + var(--lx-gap));
+    right: calc(var(--rc-more) + var(--lx-gap));
+    height: var(--rc-foot);
+    background: var(--rc-2);
+  }
+
+  // Read More is the live end of the foot bar.
+  .posts > .post > .read-more {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--rc-more);
+    height: var(--rc-foot);
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 18px 0 8px;
+    line-height: var(--rc-foot);
+    border-radius: 0 calc(var(--rc-foot) / 2) calc(var(--rc-foot) / 2) 0;
   }
 
   .post {
@@ -1022,6 +1177,37 @@ html[data-theme="lcars"] {
 
     h1 {
       font-size: 30px;
+    }
+
+    // Records keep their bracket, as a thin one beside the thin rail.
+    .posts {
+      --rc-col: 12px;
+      --rc-top: 8px;
+      --rc-fillet: 12px;
+      --rc-arm: 40%;
+      --rc-more: 124px;
+    }
+
+    .posts > .post {
+      padding-left: calc(var(--rc-col) + 12px);
+      padding-top: calc(var(--rc-top) + 16px);
+      padding-bottom: calc(var(--rc-foot) + 16px);
+
+      > h1 { font-size: 27px; }
+    }
+
+    .lx-record-code { display: none; }
+
+    .lx-record-meta {
+      font-size: 16px;
+      column-gap: 16px;
+
+      > div:first-child { display: flex; }   // no room for it in the thin column
+    }
+
+    .lx-results {
+      font-size: 21px;
+      margin-bottom: 22px;
     }
 
     h2 {

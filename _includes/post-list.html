@@ -1,0 +1,44 @@
+{% comment %}
+  The post list for Home and the section pages.
+  Usage: {% include post-list.html %} for every post, or
+         {% include post-list.html category="animation" %} for one section.
+
+  In LCARS mode each post is a database record in a bracket (_sass/_lcars.scss, "Post
+  records"). The lx- pieces are hidden in the classic look. The data in them is real:
+  records are numbered site-wide from the oldest post, so a post has the same number
+  on every list.
+{% endcomment %}
+{% if include.category %}{% assign list_posts = site.posts | where_exp: "p", "p.categories contains include.category" %}{% else %}{% assign list_posts = site.posts %}{% endif %}
+<div class="posts">
+  <p class="lx-results"><span class="lx-results-title">{{ include.category | default: "All sections" }}</span><span class="lx-results-rule" aria-hidden="true"></span><span class="lx-results-count">{{ list_posts.size }} records</span></p>
+  {% for post in site.posts %}
+    {% if include.category == nil or post.categories contains include.category %}
+    {% assign record_number = site.posts.size | minus: forloop.index0 | prepend: "000" | slice: -3, 3 %}
+    <article class="post" data-section="{{ post.categories | first }}">
+      <div class="lx-record-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="lx-record-code" aria-hidden="true">{{ record_number }}</span>
+
+      <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
+
+      <dl class="lx-record-meta">
+        <div><dt>Record</dt><dd>{{ record_number }}</dd></div>
+        <div><dt>Section</dt><dd>{{ post.categories | first }}</dd></div>
+        <div><dt>Filed</dt><dd>{{ post.date | date: "%B %-d, %Y" }}</dd></div>
+      </dl>
+
+      <div class="entry">
+        <!-- Jekyll code by http://briankhuu.com/blog/self/jekyll/2014/12/03/post-truncation-in-jekyll.html -->
+        <!-- based on code by http://mikeygee.com/blog/truncate.html -->
+        {% if post.content contains '<!--more-->' %}
+          {{ post.content | split:'<!--more-->' | first }}
+        {% else %}
+          {{ post.excerpt }}
+        {% endif %}
+      </div>
+
+      <div class="lx-record-foot" aria-hidden="true"></div>
+      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
+    </article>
+    {% endif %}
+  {% endfor %}
+</div>
