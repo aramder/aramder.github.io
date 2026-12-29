@@ -7,11 +7,13 @@
   This script runs before the page draws, so a saved choice never flashes the classic look.
   The choice is kept in a first-party cookie (site-theme, one year) and in localStorage,
   and is applied again when the browser restores a page from its back/forward cache or
-  another tab changes it. ?theme=lcars or ?theme=classic in the URL sets it too.
+  another tab changes it. ?theme=lcars or ?theme=classic in the URL sets it too, and is
+  then taken out of the address so a reload can't undo a later choice. If the browser
+  blocks storage, the choice travels in the address of each link on this site instead.
 -->
 <script>
   (function () {
-    var root = document.documentElement, KEY = 'site-theme';
+    var root = document.documentElement, KEY = 'site-theme', stored = true;
     function valid(m) { return m === 'lcars' || m === 'classic' ? m : null; }
     function readCookie() {
       var m = /(?:^|;\s*)site-theme=(lcars|classic)\b/.exec(document.cookie);
@@ -22,7 +24,19 @@
       if (!m) { try { m = valid(localStorage.getItem(KEY)); } catch (e) {} }
       return m;
     }
+    // Put the mode in a URL on this site, or take it out (m = null).
+    function withMode(href, m) {
+      var u = new URL(href, location.href);
+      if (m) u.searchParams.set('theme', m); else u.searchParams.delete('theme');
+      return u.href;
+    }
+    // Save the mode, and keep it in the address only if the browser didn't store it.
     function save(m) {
+      store(m);
+      stored = read() === m;
+      try { history.replaceState(history.state, '', withMode(location.href, stored ? null : m)); } catch (e) {}
+    }
+    function store(m) {
       document.cookie = KEY + '=' + m + '; path=/; max-age=31536000; SameSite=Lax' +
         (location.protocol === 'https:' ? '; Secure' : '');
       try { localStorage.setItem(KEY, m); } catch (e) {}
@@ -66,8 +80,18 @@
         sync(next);
       });
     });
+    // Storage blocked: hand the mode to the next page in the link itself.
+    function carry(e) {
+      if (stored) return;
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || a.origin !== location.origin || a.getAttribute('href').charAt(0) === '#') return;
+      if (/\.(?!html$)\w+$/i.test(a.pathname)) return;   // images, PDFs
+      a.href = withMode(a.href, current());
+    }
+    document.addEventListener('click', carry, true);
+    document.addEventListener('auxclick', carry, true);
     // Back and Forward can show a page from memory without running this script again.
-    window.addEventListener('pageshow', function (e) { if (e.persisted) sync(read()); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && stored) sync(read()); });
     // Another tab changed the mode.
     window.addEventListener('storage', function (e) { if (e.key === KEY) sync(valid(e.newValue)); });
   })();

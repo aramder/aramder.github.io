@@ -119,7 +119,7 @@
     else if (e.key === 'Enter') {
       var items = panel.querySelectorAll('.site-search-result');
       var target = items[active >= 0 ? active : 0];
-      if (!panel.hidden && target) window.location.href = target.href;
+      if (!panel.hidden && target) target.click();
     } else if (e.key === 'Escape') {
       if (panel.hidden) { input.value = ''; } else { close(); }
     }
