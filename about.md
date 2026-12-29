@@ -9,7 +9,7 @@ lcars_record: true
 
 ### Hello! I'm Aram Dergevorkian
 
-![Selfie with some giraffe mechanisms](/images/profile_giraffes.jpg)
+![Portrait of Aram Dergevorkian, smiling, wearing a headlamp, in front of a red sculpture frame](/images/profile_portrait.jpg){: style="max-width: 360px; width: 100%; display: block; margin: 0 auto;"}
 
 </div>
 
