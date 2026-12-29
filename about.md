@@ -17,7 +17,7 @@ lcars_record: true
 <section class="lx-only lx-record" aria-label="Personnel record">
   <header class="lx-record-head">
     <span class="lx-record-kind">Personnel record</span>
-    <span class="lx-record-stardate">Stardate <span data-stardate>{{ site.time | date: "%y%j" }}.0</span></span>
+    <span class="lx-record-stardate">Stardate <span data-stardate>{{ site.time | date: "%Y.%-j" }}</span></span>
   </header>
   <h2 class="lx-record-name">Aram Dergevorkian</h2>
 
@@ -52,14 +52,14 @@ lcars_record: true
 </section>
 
 <script>
-  // The record's stardate is the moment it is pulled up: YYDDD.F, the tenth of a day.
+  // The record's stardate is the visitor's date in the format of the 2009 film:
+  // the year, a point, then the day of the year (2026.361 is December 27, 2026).
   (function () {
     var el = document.querySelector('[data-stardate]');
     if (!el) return;
-    var d = new Date(), start = new Date(d.getFullYear(), 0, 0);
-    var day = Math.floor((d - start) / 86400000);
-    var tenth = Math.floor((d.getHours() * 60 + d.getMinutes()) / 144);
-    el.textContent = String(d.getFullYear() % 100).padStart(2, '0') + String(day).padStart(3, '0') + '.' + tenth;
+    // Date.UTC keeps the day count exact across daylight saving changes.
+    var d = new Date(), y = d.getFullYear();
+    el.textContent = y + '.' + (Date.UTC(y, d.getMonth(), d.getDate()) - Date.UTC(y, 0, 0)) / 86400000;
   })();
 </script>
 
