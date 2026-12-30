@@ -9,6 +9,7 @@
   on every list.
 {% endcomment %}
 {% if include.category %}{% assign list_posts = site.posts | where_exp: "p", "p.categories contains include.category" %}{% else %}{% assign list_posts = site.posts %}{% endif %}
+{% assign lazy_pictures = false %}
 <div class="posts">
   <p class="lx-results"><span class="lx-results-title">{{ include.category | default: "All sections" }}</span><span class="lx-results-rule" aria-hidden="true"></span><span class="lx-results-count">{{ list_posts.size }} records</span></p>
   {% for post in site.posts %}
@@ -30,10 +31,13 @@
         <!-- Jekyll code by http://briankhuu.com/blog/self/jekyll/2014/12/03/post-truncation-in-jekyll.html -->
         <!-- based on code by http://mikeygee.com/blog/truncate.html -->
         {% if post.content contains '<!--more-->' %}
-          {{ post.content | split:'<!--more-->' | first }}
+          {% assign summary = post.content | split:'<!--more-->' | first %}
         {% else %}
-          {{ post.excerpt }}
+          {% assign summary = post.excerpt %}
         {% endif %}
+        {% comment %} Pictures below the first record load as you scroll to them. {% endcomment %}
+        {% if lazy_pictures %}{{ summary | replace: '<img ', '<img loading="lazy" ' }}{% else %}{{ summary }}{% endif %}
+        {% assign lazy_pictures = true %}
       </div>
 
       <div class="lx-record-foot" aria-hidden="true"></div>
