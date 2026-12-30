@@ -475,6 +475,32 @@ html[data-theme="lcars"] {
     }
   }
 
+  // Pictures stop at the size they have in a 920px column; only the text and frames
+  // keep growing. --part keeps a picture set to part of the column at that share.
+  .entry {
+    img,
+    .ai-wrap,
+    .gallery,
+    .video-player,
+    iframe {
+      max-width: min(100%, calc(920px * var(--part, 1)));
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    iframe { display: block; }
+
+    [style*="width: 75%"] { --part: 0.75; }
+    [style*="width: 60%"] { --part: 0.6; }
+    [style*="width: 50%"],
+    [style*="width:50%"] { --part: 0.5; }
+
+    .shrunk { max-width: min(35%, 322px); }
+
+    // Beats the inline max-width: 50%.
+    .video-player[style*="width:50%"] { max-width: min(50%, 460px) !important; }
+  }
+
   // Type. Headings are LCARS; body text stays in the classic sans for reading.
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--lx-font);
