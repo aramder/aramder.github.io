@@ -363,7 +363,18 @@
         stage.classList.remove('is-dragging');
       }));
       document.addEventListener('themechange', render);
+      // Diagrams grow as they are drawn, which pushes the section in a #link down the
+      // page. Go to it again once they are done, unless the reader has moved on their own
+      // or the browser is restoring an earlier position (reload, Back).
+      let moved = false;
+      ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach(type =>
+        addEventListener(type, () => { moved = true; }, { passive: true }));
       await render();
+      const visit = performance.getEntriesByType('navigation')[0];
+      if (!moved && location.hash && (!visit || visit.type === 'navigate')) {
+        const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        if (target) target.scrollIntoView();
+      }
     </script>
   </body>
 </html>
