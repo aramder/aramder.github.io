@@ -36,7 +36,7 @@
           {% assign summary = post.excerpt %}
         {% endif %}
         {% comment %} Pictures below the first record load as you scroll to them. {% endcomment %}
-        {% if lazy_pictures %}{{ summary | replace: '<img ', '<img loading="lazy" ' }}{% else %}{{ summary }}{% endif %}
+        {% include sized-images.html html=summary lazy_first=lazy_pictures %}
         {% assign lazy_pictures = true %}
       </div>
 

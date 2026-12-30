@@ -139,6 +139,12 @@ strong, b {
 
 img {
   max-width: 100%;
+  height: auto;   // keep the shape when the size attributes are set
+}
+
+// Limited by height, so the width follows.
+img[style*="max-height"] {
+  width: auto;
 }
 
 // Inline looping video — used as animated image replacement

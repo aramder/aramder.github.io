@@ -4,6 +4,10 @@ This is a blog made using Jekyll Now.
 
 Why are you looking at the readme? [Go read the blog!](https://aramder.github.io/)
 
+## Adding pictures
+
+After adding or resizing pictures in `images/`, run `python tools/image_sizes.py` (needs Pillow) and commit `_data/image_sizes.json` with them. Pages use the listed sizes to reserve space for each picture before it loads. A picture that isn't listed still shows, but the page shifts when it loads.
+
 ## Annotated Image Test Page
 
 The Annotated Image Test Page is a tool for selecting images and annotating hotspots. It includes features such as cascading dropdowns for folder and file selection, a resolved path display, and JSON output for hotspot data.

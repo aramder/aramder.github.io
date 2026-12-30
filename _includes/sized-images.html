@@ -1,0 +1,16 @@
+{%- comment -%}
+  Prints HTML with each picture's pixel size filled in, so the browser reserves its space
+  before it loads, and with every picture but the first set to load as you scroll to it.
+  Usage: {% include sized-images.html html=content %}
+         {% include sized-images.html html=content lazy_first=true %} to delay the first too.
+  Sizes come from _data/image_sizes.json: run tools/image_sizes.py after adding pictures.
+{%- endcomment -%}
+{%- assign img_parts = include.html | replace: 'loading="lazy"', '' | split: '<img ' -%}
+{%- for part in img_parts -%}
+{%- if forloop.first -%}{{ part }}{%- else -%}
+{%- assign img_tag = part | split: '>' | first -%}
+{%- assign img_src = img_tag | split: 'src="' | last | split: '"' | first | replace: '%20', ' ' -%}
+{%- assign img_size = site.data.image_sizes[img_src] -%}
+<img {% if img_size %}width="{{ img_size[0] }}" height="{{ img_size[1] }}" {% endif %}{% if include.lazy_first or forloop.index > 2 %}loading="lazy" {% endif %}{{ part }}
+{%- endif -%}
+{%- endfor -%}
